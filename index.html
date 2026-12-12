@@ -1,0 +1,3593 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JELAJAH SAINS – Petualangan Cahaya dan Bunyi</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap');
+
+  :root {
+    --bg-sky: #eef7ff;
+    --card-bg: #ffffff;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --sun-gold: #f59e0b;
+    --sun-light: #fef3c7;
+    --sound-teal: #0d9488;
+    --sound-light: #ccfbf1;
+    --purple-magic: #7c3aed;
+    --coral: #f43f5e;
+    --green-ok: #10b981;
+    --text-dark: #1e293b;
+    --text-muted: #475569;
+    --shadow-3d: 0 8px 0 rgba(30, 41, 59, 0.12), 0 14px 24px rgba(30, 41, 59, 0.08);
+    --radius-lg: 24px;
+    --radius-md: 16px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: radial-gradient(circle at top left, #dbeafe, #f0fdf4 52%, #fef9c3);
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  h1, h2, h3, h4, .brand-font {
+    font-family: 'Fredoka', sans-serif;
+    letter-spacing: 0.3px;
+  }
+
+  /* ================= LATAR VISUAL 3D HALUS (NON-BLOCKING) ================= */
+  .bg-3d-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    perspective: 900px;
+  }
+
+  .ornament-3d {
+    position: absolute;
+    transform-style: preserve-3d;
+    will-change: transform;
+    opacity: 0.45;
+  }
+
+  .cloud-3d {
+    width: 140px;
+    height: 46px;
+    border-radius: 999px;
+    background: radial-gradient(circle at 30% 25%, #ffffff 0%, #e0f2fe 70%, #bae6fd 100%);
+    box-shadow: 0 10px 22px rgba(14, 116, 144, 0.12), inset 0 -4px 8px rgba(125, 211, 252, 0.55);
+    animation: driftCloud3D 28s ease-in-out infinite;
+  }
+
+  .cloud-3d::before {
+    content: "";
+    position: absolute;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    top: -28px;
+    left: 20px;
+    background: radial-gradient(circle at 35% 25%, #ffffff 0%, #e0f2fe 80%);
+  }
+
+  .cloud-3d::after {
+    content: "";
+    position: absolute;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    top: -18px;
+    right: 22px;
+    background: radial-gradient(circle at 35% 25%, #ffffff 0%, #fef9c3 85%);
+  }
+
+  .cloud-3d.c1 {
+    top: 12%;
+    left: -12%;
+    animation-duration: 32s;
+  }
+
+  .cloud-3d.c2 {
+    top: 58%;
+    left: -16%;
+    animation-delay: -11s;
+    animation-duration: 38s;
+    opacity: 0.32;
+  }
+
+  @keyframes driftCloud3D {
+    0% { transform: translate3d(0, 0, 10px) rotateY(4deg); }
+    50% { transform: translate3d(55vw, -10px, 35px) rotateY(-4deg); }
+    100% { transform: translate3d(110vw, 4px, 10px) rotateY(4deg); }
+  }
+
+  .prism-3d-motif {
+    width: 68px;
+    height: 68px;
+    top: 22%;
+    right: 6%;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(254, 240, 138, 0.65), rgba(125, 211, 252, 0.55), rgba(196, 181, 253, 0.55));
+    box-shadow: 0 14px 24px rgba(59, 130, 246, 0.14), inset 0 2px 6px rgba(255, 255, 255, 0.85);
+    animation: floatPrism3D 11s ease-in-out infinite;
+  }
+
+  @keyframes floatPrism3D {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate3d(1, 1, 0, 10deg); }
+    50% { transform: translate3d(-12px, -16px, 28px) rotate3d(-1, 1, 0, 18deg); }
+  }
+
+  .wave-ring-3d {
+    width: 110px;
+    height: 110px;
+    bottom: 12%;
+    right: 10%;
+    border-radius: 50%;
+    border: 4px solid rgba(13, 148, 136, 0.25);
+    box-shadow: 0 0 0 14px rgba(20, 184, 166, 0.1), 0 12px 20px rgba(15, 118, 110, 0.1);
+    animation: pulseWave3D 7s ease-in-out infinite;
+  }
+
+  @keyframes pulseWave3D {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(0.94); opacity: 0.35; }
+    50% { transform: translate3d(0, -8px, 20px) scale(1.08); opacity: 0.55; }
+  }
+
+  .star-3d-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #ffffff, #f59e0b);
+    box-shadow: 0 6px 14px rgba(245, 158, 11, 0.28);
+    animation: twinkle3D 6s ease-in-out infinite;
+  }
+
+  .star-3d-dot.s1 {
+    top: 38%;
+    left: 4%;
+    animation-delay: 0s;
+  }
+
+  .star-3d-dot.s2 {
+    bottom: 22%;
+    left: 14%;
+    animation-delay: 2.2s;
+    width: 16px;
+    height: 16px;
+  }
+
+  @keyframes twinkle3D {
+    0%, 100% { transform: translateZ(0) scale(0.9); opacity: 0.35; }
+    50% { transform: translateZ(18px) scale(1.15); opacity: 0.65; }
+  }
+
+  /* ================= HALAMAN PEMBUKA ================= */
+  #splash-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 24px 16px;
+    background: linear-gradient(160deg, rgba(186, 230, 253, 0.85) 0%, rgba(224, 242, 254, 0.88) 45%, rgba(254, 243, 199, 0.88) 100%);
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .floating-orb {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.42;
+    animation: floatY 5s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .orb-1 { width: 160px; height: 160px; background: #fde047; top: 5%; left: 6%; }
+  .orb-2 { width: 120px; height: 120px; background: #5eead4; bottom: 10%; right: 8%; animation-delay: 1.5s; }
+  .orb-3 { width: 90px; height: 90px; background: #c4b5fd; top: 18%; right: 15%; animation-delay: 2.5s; }
+
+  @keyframes floatY {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-14px); }
+  }
+
+  .splash-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    border: 4px solid #ffffff;
+    border-radius: 32px;
+    max-width: 920px;
+    width: 100%;
+    padding: 32px 26px;
+    box-shadow: 0 14px 0 rgba(37, 99, 235, 0.16), 0 24px 48px rgba(15, 23, 42, 0.14);
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .badge-kurikulum {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1e40af;
+    font-weight: 800;
+    font-size: 0.86rem;
+    padding: 6px 15px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+    border: 2px solid #93c5fd;
+  }
+
+  .splash-title {
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    color: #1d4ed8;
+    text-shadow: 0 3px 0 #bfdbfe;
+    line-height: 1.1;
+  }
+
+  .splash-slogan {
+    font-size: clamp(1.1rem, 2.4vw, 1.45rem);
+    font-weight: 800;
+    color: #d97706;
+    margin-top: 6px;
+    margin-bottom: 18px;
+  }
+
+  .worlds-preview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 18px;
+    margin: 16px 0 22px;
+  }
+
+  .world-box {
+    border-radius: 22px;
+    padding: 16px;
+    text-align: center;
+    border: 3px solid transparent;
+    transition: transform 0.25s;
+  }
+
+  .world-box:hover { transform: translateY(-4px); }
+
+  .world-cahaya {
+    background: linear-gradient(145deg, #fffbeb, #fef3c7);
+    border-color: #fcd34d;
+  }
+
+  .world-bunyi {
+    background: linear-gradient(145deg, #f0fdfa, #ccfbf1);
+    border-color: #5eead4;
+  }
+
+  .btn-start-main {
+    background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 15px 38px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.3rem;
+    cursor: pointer;
+    box-shadow: 0 7px 0 #1e3a8a, 0 14px 24px rgba(29, 78, 216, 0.35);
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn-start-main:hover { transform: translateY(-2px); filter: brightness(1.06); }
+  .btn-start-main:active { transform: translateY(4px); box-shadow: 0 3px 0 #1e3a8a; }
+
+  .dev-credit {
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 2px dashed #cbd5e1;
+    font-size: 0.9rem;
+    color: #475569;
+    line-height: 1.45;
+  }
+
+  .dev-credit strong { color: #1e293b; font-weight: 800; }
+
+  /* ================= APP SHELL & TOP BAR ================= */
+  #app-shell {
+    display: none;
+    min-height: 100vh;
+    flex-direction: column;
+    position: relative;
+    z-index: 1;
+  }
+
+  .topbar {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 3px solid #e2e8f0;
+    padding: 11px 18px;
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-mini {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-logo-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #f59e0b, #2563eb);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.35rem;
+    box-shadow: 0 4px 0 rgba(30, 41, 59, 0.15);
+  }
+
+  .brand-mini-text h2 { font-size: 1.12rem; color: #1d4ed8; line-height: 1.1; }
+  .brand-mini-text span { font-size: 0.78rem; color: #64748b; font-weight: 700; }
+
+  .nav-mandatory-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn-nav {
+    border: none;
+    border-radius: 14px;
+    padding: 8px 14px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s;
+  }
+
+  .btn-nav:active { transform: translateY(2px); }
+  .btn-back { background: #e0f2fe; color: #0369a1; box-shadow: 0 3px 0 #7dd3fc; }
+  .btn-back:hover { background: #bae6fd; }
+  .btn-home { background: #fef3c7; color: #b45309; box-shadow: 0 3px 0 #fcd34d; }
+  .btn-home:hover { background: #fde68a; }
+  .btn-exit { background: #ffe4e6; color: #be123c; box-shadow: 0 3px 0 #fda4af; }
+  .btn-exit:hover { background: #fecdd3; }
+
+  /* ================= KONTROL AUDIO GLOBAL ================= */
+  .audio-global-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-audio-global {
+    background: #ecfeff;
+    color: #0f766e;
+    box-shadow: 0 3px 0 #5eead4;
+  }
+
+  .btn-audio-global.muted {
+    background: #f1f5f9;
+    color: #64748b;
+    box-shadow: 0 3px 0 #cbd5e1;
+  }
+
+  .btn-audio-mixer {
+    background: #f3e8ff;
+    color: #6d28d9;
+    box-shadow: 0 3px 0 #c4b5fd;
+    padding: 8px 10px;
+  }
+
+  .audio-popover {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 268px;
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-radius: 18px;
+    padding: 14px;
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.18);
+    z-index: 120;
+  }
+
+  .audio-popover.open { display: block; }
+
+  .audio-slider-row { margin-bottom: 10px; }
+
+  .audio-slider-row label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 4px;
+  }
+
+  .audio-slider-row input[type="range"] {
+    width: 100%;
+    accent-color: #2563eb;
+    cursor: pointer;
+  }
+
+  /* ================= MENU DRAWER / PILLS ================= */
+  .menu-strip {
+    background: #1e3a8a;
+    padding: 10px 14px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    position: relative;
+    z-index: 40;
+  }
+
+  .menu-pill {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 8px 13px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .menu-pill:hover { background: rgba(255, 255, 255, 0.25); }
+
+  .menu-pill.active {
+    background: #facc15;
+    color: #1e293b;
+    border-color: #fef08a;
+    font-weight: 800;
+  }
+
+  /* ================= MAIN CONTAINER ================= */
+  .main-container {
+    max-width: 1120px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 14px 44px;
+    flex: 1;
+    position: relative;
+    z-index: 1;
+  }
+
+  .page-section { display: none; animation: fadeIn 0.28s ease; }
+  .page-section.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    box-shadow: var(--shadow-3d);
+    border: 2px solid #e2e8f0;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .section-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px dashed #e2e8f0;
+  }
+
+  .section-title {
+    font-size: clamp(1.35rem, 3vw, 1.85rem);
+    color: #1e3a8a;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* ================= TP BANNER ================= */
+  .tp-banner {
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    border-left: 6px solid #2563eb;
+    border-radius: 14px;
+    padding: 12px 15px;
+    margin-bottom: 14px;
+    font-size: 0.94rem;
+    color: #1e3a8a;
+    line-height: 1.5;
+  }
+
+  .tp-banner strong {
+    display: inline-block;
+    background: #2563eb;
+    color: #fff;
+    padding: 2px 10px;
+    border-radius: 8px;
+    margin-right: 6px;
+    font-size: 0.84rem;
+  }
+
+  /* ================= GRIDS & BUTTONS ================= */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+
+  .btn-action {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    padding: 10px 16px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.93rem;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #1e40af;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+
+  .btn-action:hover:not(:disabled) { filter: brightness(1.07); transform: translateY(-1px); }
+  .btn-action:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #1e40af; }
+  .btn-action:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-amber { background: #f59e0b; box-shadow: 0 4px 0 #b45309; color: #1e293b; }
+  .btn-teal { background: #0d9488; box-shadow: 0 4px 0 #115e59; }
+  .btn-purple { background: #7c3aed; box-shadow: 0 4px 0 #5b21b6; }
+  .btn-green { background: #10b981; box-shadow: 0 4px 0 #047857; }
+  .btn-red { background: #ef4444; box-shadow: 0 4px 0 #b91c1c; color: #fff; }
+  .btn-outline {
+    background: #f8fafc;
+    color: #334155;
+    border: 2px solid #cbd5e1;
+    box-shadow: 0 3px 0 #cbd5e1;
+  }
+
+  /* ================= MENU GRID ON BERANDA ================= */
+  .menu-grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 14px;
+  }
+
+  .menu-tile {
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 16px 12px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #e2e8f0;
+    transition: all 0.2s;
+  }
+
+  .menu-tile:hover { transform: translateY(-4px); border-color: #60a5fa; box-shadow: 0 8px 0 #93c5fd; }
+  .menu-tile .tile-icon { font-size: 2.1rem; margin-bottom: 6px; display: block; }
+  .menu-tile h4 { font-size: 1.02rem; color: #1e293b; margin-bottom: 4px; }
+  .menu-tile p { font-size: 0.82rem; color: #64748b; }
+
+  /* ================= MATERI & LAB STEP CARDS ================= */
+  .materi-subcard, .lab-step-card {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+
+  .materi-subcard h4 { color: #0f172a; margin-bottom: 6px; font-size: 1.06rem; }
+
+  .lab-step-badge {
+    display: inline-block;
+    background: #1e3a8a;
+    color: #ffffff;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.92rem;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .step-guide {
+    font-size: 0.94rem;
+    color: #334155;
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+
+  .lab-input-box {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 2px solid #cbd5e1;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    margin-top: 6px;
+    background: #ffffff;
+  }
+
+  .fact-box {
+    background: #fef3c7;
+    border: 2px dashed #f59e0b;
+    border-radius: 16px;
+    padding: 13px 15px;
+    margin: 12px 0;
+    line-height: 1.55;
+  }
+
+  .summary-box {
+    background: #dcfce7;
+    border: 2px solid #86efac;
+    border-radius: 16px;
+    padding: 13px 15px;
+    margin: 12px 0;
+    line-height: 1.55;
+  }
+
+  /* ================= SIMULASI STYLING ================= */
+  .sim-stage-banner {
+    background: linear-gradient(90deg, #1e293b, #0f172a);
+    color: #f8fafc;
+    padding: 10px 14px;
+    border-radius: 14px 14px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .sim-canvas-wrap {
+    background: #0b1120;
+    border-radius: 0 0 18px 18px;
+    padding: 10px;
+    text-align: center;
+    border: 3px solid #334155;
+    border-top: none;
+    margin-bottom: 12px;
+  }
+
+  canvas.sim-canvas {
+    width: 100%;
+    max-width: 780px;
+    height: 310px;
+    border-radius: 12px;
+    background: #0b1120;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .sim-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    background: #f1f5f9;
+    border: 2px solid #e2e8f0;
+    padding: 13px;
+    border-radius: 16px;
+    margin-bottom: 12px;
+  }
+
+  /* ================= GAME & QUIZ STYLING ================= */
+  .option-btn {
+    width: 100%;
+    text-align: left;
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.98rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .option-btn:hover:not(:disabled) { background: #eff6ff; border-color: #3b82f6; }
+  .option-btn.correct { background: #dcfce7; border-color: #10b981; color: #065f46; }
+  .option-btn.wrong { background: #ffe4e6; border-color: #f43f5e; color: #9f1239; }
+  .option-btn:disabled { cursor: default; }
+
+  .feedback-banner {
+    padding: 13px 15px;
+    border-radius: 14px;
+    margin-top: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .feedback-ok { background: #dcfce7; border: 2px solid #34d399; color: #065f46; }
+  .feedback-err { background: #fee2e2; border: 2px solid #f87171; color: #991b1b; }
+
+  /* Kolom A & Kolom B Soal Mencocokkan */
+  .match-board {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 12px 0;
+    width: 100%;
+  }
+
+  .match-col-box {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 12px;
+    min-width: 0;
+  }
+
+  .match-col-header {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1rem;
+    padding: 6px 12px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+
+  .header-col-a { background: #dbeafe; color: #1e40af; }
+  .header-col-b { background: #ccfbf1; color: #115e59; }
+
+  .match-col { display: flex; flex-direction: column; gap: 9px; }
+
+  .match-item {
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 2px solid #94a3b8;
+    background: #ffffff;
+    font-weight: 700;
+    font-size: 0.94rem;
+    cursor: pointer;
+    text-align: center;
+    word-break: break-word;
+    transition: all 0.15s;
+  }
+
+  .match-item:hover:not(.matched) { border-color: #2563eb; background: #eff6ff; }
+  .match-item.selected { background: #fef08a; border-color: #eab308; }
+  .match-item.matched { background: #bbf7d0; border-color: #16a34a; color: #14532d; cursor: default; }
+
+  /* ================= PROGRESS & BADGES ================= */
+  .progress-bar-outer {
+    width: 100%;
+    height: 18px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 8px 0;
+  }
+
+  .progress-bar-inner {
+    height: 100%;
+    background: linear-gradient(90deg, #10b981, #3b82f6);
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  .badge-card {
+    border-radius: 20px;
+    padding: 18px;
+    text-align: center;
+    border: 3px solid #cbd5e1;
+    background: #f8fafc;
+    transition: all 0.25s;
+  }
+
+  .badge-card.unlocked {
+    background: linear-gradient(145deg, #fffbeb, #fef3c7);
+    border-color: #f59e0b;
+    box-shadow: 0 8px 0 #fde68a;
+  }
+
+  .badge-card.locked { filter: grayscale(0.85); opacity: 0.72; }
+  .badge-emoji { font-size: 3rem; display: block; margin-bottom: 8px; }
+
+  /* ================= MODAL ================= */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal-box {
+    background: #fff;
+    border-radius: 24px;
+    max-width: 440px;
+    width: 100%;
+    padding: 24px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  }
+
+  .status-pill {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.82rem;
+  }
+
+  .status-tuntas { background: #dcfce7; color: #166534; }
+  .status-latihan { background: #fef3c7; color: #92400e; }
+  .status-belum { background: #ffe4e6; color: #9f1239; }
+
+  @media (max-width: 640px) {
+    .topbar { justify-content: center; }
+    .match-board { grid-template-columns: 1fr; }
+    canvas.sim-canvas { height: 250px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Latar Visual 3D Halus di Belakang Konten -->
+<div class="bg-3d-layer" aria-hidden="true">
+  <div class="ornament-3d cloud-3d c1"></div>
+  <div class="ornament-3d cloud-3d c2"></div>
+  <div class="ornament-3d prism-3d-motif"></div>
+  <div class="ornament-3d wave-ring-3d"></div>
+  <div class="ornament-3d star-3d-dot s1"></div>
+  <div class="ornament-3d star-3d-dot s2"></div>
+</div>
+
+<!-- ==================== HALAMAN PEMBUKA ==================== -->
+<section id="splash-screen">
+  <div class="floating-orb orb-1"></div>
+  <div class="floating-orb orb-2"></div>
+  <div class="floating-orb orb-3"></div>
+
+  <div class="splash-card">
+    <div class="badge-kurikulum">📚 IPAS • Fase C • Kelas V Sekolah Dasar</div>
+    <h1 class="splash-title">JELAJAH SAINS</h1>
+    <div class="splash-slogan">Petualangan Cahaya dan Bunyi</div>
+
+    <!-- Ilustrasi Kartun 3D Dua Dunia -->
+    <div class="worlds-preview">
+      <div class="world-box world-cahaya">
+        <svg width="110" height="84" viewBox="0 0 120 90">
+          <defs>
+            <radialGradient id="sun3d" cx="40%" cy="35%" r="60%">
+              <stop offset="0%" stop-color="#fef08a"/>
+              <stop offset="60%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#d97706"/>
+            </radialGradient>
+            <linearGradient id="prism3d" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e0f2fe"/>
+              <stop offset="100%" stop-color="#7dd3fc"/>
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="34" r="20" fill="url(#sun3d)"/>
+          <line x1="52" y1="34" x2="72" y2="45" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="72,22 54,66 92,66" fill="url(#prism3d)" stroke="#0284c7" stroke-width="2.5"/>
+          <line x1="84" y1="42" x2="114" y2="32" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="86" y1="47" x2="115" y2="47" stroke="#22c55e" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="88" y1="53" x2="114" y2="62" stroke="#3b82f6" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+        <h3 style="color:#b45309;">☀️ Dunia 1: Negeri Cahaya</h3>
+        <p style="font-size:0.88rem; color:#78350f;">Menjelajahi sinar lurus, cermin pantul, pembiasan air, dan pelangi!</p>
+      </div>
+
+      <div class="world-box world-bunyi">
+        <svg width="110" height="84" viewBox="0 0 120 90">
+          <defs>
+            <radialGradient id="drum3d" cx="35%" cy="30%" r="65%">
+              <stop offset="0%" stop-color="#5eead4"/>
+              <stop offset="100%" stop-color="#0f766e"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="45" cy="54" rx="26" ry="18" fill="url(#drum3d)"/>
+          <ellipse cx="45" cy="40" rx="26" ry="10" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+          <line x1="25" y1="22" x2="45" y2="38" stroke="#92400e" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="45" cy="38" r="4" fill="#f59e0b"/>
+          <path d="M80,28 Q94,45 80,62" fill="none" stroke="#0d9488" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M90,20 Q110,45 90,70" fill="none" stroke="#14b8a6" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+        <h3 style="color:#0f766e;">🎵 Dunia 2: Negeri Bunyi</h3>
+        <p style="font-size:0.88rem; color:#115e59;">Menyelidiki getaran gitar &amp; drum, perambatan medium, sonar, dan USG!</p>
+      </div>
+    </div>
+
+    <button class="btn-start-main" onclick="startApp()">
+      🚀 Mulai Petualangan
+    </button>
+
+    <div class="dev-credit">
+      Dikembangkan oleh:<br>
+      <strong>Rodiatun Soraya (E1E02410177)</strong>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== APLIKASI UTAMA ==================== -->
+<div id="app-shell">
+  <!-- TOP NAVIGATION BAR -->
+  <header class="topbar">
+    <div class="brand-mini">
+      <div class="brand-logo-icon">🔭</div>
+      <div class="brand-mini-text">
+        <h2>JELAJAH SAINS</h2>
+        <span>Petualangan Cahaya dan Bunyi</span>
+      </div>
+    </div>
+
+    <div class="nav-mandatory-group">
+      <div class="audio-global-wrap">
+        <button class="btn-nav btn-audio-global" id="btn-global-sound" onclick="toggleGlobalSound()" title="Aktifkan atau nonaktifkan seluruh suara aplikasi">
+          <span id="global-sound-icon">🔊</span>
+          <span id="global-sound-label">Suara Aktif</span>
+        </button>
+        <button class="btn-nav btn-audio-mixer" onclick="toggleAudioPopover(event)" title="Atur volume Musik Latar dan Efek Suara">
+          🎚️
+        </button>
+        <div class="audio-popover" id="audio-popover" onclick="event.stopPropagation()">
+          <div style="font-family:'Fredoka',sans-serif; color:#1e3a8a; font-size:0.98rem; margin-bottom:8px;">
+            🎛️ Pengaturan Audio Global
+          </div>
+          <div class="audio-slider-row">
+            <label><span>🎵 Musik Latar</span><span id="bgm-vol-label">35%</span></label>
+            <input type="range" id="bgm-vol-slider" min="0" max="100" value="35" oninput="setBgmVolume(this.value)">
+          </div>
+          <div class="audio-slider-row" style="margin-bottom:4px;">
+            <label><span>✨ Efek Suara</span><span id="sfx-vol-label">75%</span></label>
+            <input type="range" id="sfx-vol-slider" min="0" max="100" value="75" oninput="setSfxVolume(this.value)">
+          </div>
+        </div>
+      </div>
+      <button class="btn-nav btn-back" onclick="goBack()" title="Kembali ke halaman sebelumnya">
+        ⬅️ Kembali
+      </button>
+      <button class="btn-nav btn-home" onclick="navigateTo('beranda')" title="Ke Beranda Petualangan">
+        🏠 Beranda
+      </button>
+      <button class="btn-nav btn-exit" onclick="requestExit()" title="Akhiri sesi belajar">
+        🚪 Keluar
+      </button>
+    </div>
+  </header>
+
+  <!-- 10 MENU STRIP -->
+  <nav class="menu-strip" id="menu-strip">
+    <button class="menu-pill active" data-page="beranda" onclick="navigateTo('beranda')">1. Beranda Petualangan</button>
+    <button class="menu-pill" data-page="cp" onclick="navigateTo('cp')">2. Capaian Pembelajaran</button>
+    <button class="menu-pill" data-page="tp" onclick="navigateTo('tp')">3. Tujuan Pembelajaran</button>
+    <button class="menu-pill" data-page="bekal" onclick="navigateTo('bekal')">4. Bekal Penjelajah</button>
+    <button class="menu-pill" data-page="lab" onclick="navigateTo('lab')">5. Laboratorium Ajaib</button>
+    <button class="menu-pill" data-page="tantangan" onclick="navigateTo('tantangan')">6. Tantangan Seru</button>
+    <button class="menu-pill" data-page="evaluasi" onclick="navigateTo('evaluasi')">7. Uji Kehebatan</button>
+    <button class="menu-pill" data-page="panduan" onclick="navigateTo('panduan')">8. Panduan Petualangan</button>
+    <button class="menu-pill" data-page="jejak" onclick="navigateTo('jejak')">9. Jejak Petualangan</button>
+    <button class="menu-pill" data-page="lencana" onclick="navigateTo('lencana')">10. Lencana Penjelajah</button>
+  </nav>
+
+  <main class="main-container">
+
+    <!-- 1. BERANDA PETUALANGAN -->
+    <section id="page-beranda" class="page-section active">
+      <div class="card" style="background: linear-gradient(135deg, #ffffff 60%, #eff6ff 100%);">
+        <div class="section-header">
+          <div>
+            <span class="badge-kurikulum" style="margin-bottom:6px;">IPAS Kelas V SD • Fase C</span>
+            <h1 class="section-title">🧭 Beranda Petualangan</h1>
+            <p style="color:#475569; font-weight:600;">Selamat datang, Ilmuwan Cilik! Siap menjelajahi <strong>Negeri Cahaya</strong> dan <strong>Negeri Bunyi</strong>?</p>
+          </div>
+          <div style="text-align:right; font-size:0.84rem; color:#475569;">
+            Dikembangkan oleh:<br><strong>Rodiatun Soraya (E1E02410177)</strong>
+          </div>
+        </div>
+
+        <div style="background:#f8fafc; border:2px solid #cbd5e1; border-radius:18px; padding:16px; margin-bottom:20px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <strong style="font-size:1.05rem; color:#1e3a8a;">📊 Ringkasan Perkembangan Petualanganmu</strong>
+            <span id="home-progress-text" style="font-weight:800; color:#0d9488;">0% Selesai</span>
+          </div>
+          <div class="progress-bar-outer">
+            <div class="progress-bar-inner" id="home-progress-bar"></div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:12px; font-size:0.86rem; color:#475569; margin-top:6px;">
+            <span id="home-stat-materi">📖 Materi: 0/4</span>
+            <span id="home-stat-sim">🔬 Simulasi: 0/4</span>
+            <span id="home-stat-game">🎮 Permainan: 0/4</span>
+            <span id="home-stat-eval">🏆 Evaluasi: Belum dikerjakan</span>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom:12px; color:#1e293b;">🗺️ Peta Menu Utama Petualangan</h3>
+        <div class="menu-grid-cards">
+          <div class="menu-tile" onclick="navigateTo('cp')">
+            <span class="tile-icon">📜</span>
+            <h4>Capaian Pembelajaran</h4>
+            <p>Landasan CP &amp; peta hubungan belajar</p>
+          </div>
+          <div class="menu-tile" onclick="navigateTo('tp')">
+            <span class="tile-icon">🎯</span>
+            <h4>Tujuan Pembelajaran</h4>
+            <p>Target kemampuan TP 1 sampai TP 4</p>
+          </div>
+          <div class="menu-tile" onclick="navigateTo('bekal')">
+            <span class="tile-icon">🎒</span>
+            <h4>Bekal Penjelajah</h4>
+            <p>4 Misi materi cahaya &amp; bunyi</p>
+          </div>
+          <div class="menu-tile" onclick="navigateTo('lab')">
+            <span class="tile-icon">🔬</span>
+            <h4>Laboratorium Ajaib</h4>
+            <p>4 Simulasi eksperimen interaktif</p>
+          </div>
+          <div class="menu-tile" onclick="navigateTo('tantangan')">
+            <span class="tile-icon">🎮</span>
+            <h4>Tantangan Seru</h4>
+            <p>4 Permainan edukatif seru</p>
+          </div>
+          <div class="menu-tile" onclick="navigateTo('evaluasi')">
+            <span class="tile-icon">📝</span>
+            <h4>Uji Kehebatan</h4>
+            <p>Evaluasi akhir 20 soal lengkap</p>
+          </div>
+          <div class="menu-tile" onclick="navigateTo('panduan')">
+            <span class="tile-icon">🧭</span>
+            <h4>Panduan Petualangan</h4>
+            <p>Petunjuk cara menggunakan aplikasi</p>
+          </div>
+          <div class="menu-tile" onclick="navigateTo('jejak')">
+            <span class="tile-icon">📈</span>
+            <h4>Jejak Petualangan</h4>
+            <p>Catatan skor &amp; status ketuntasan TP</p>
+          </div>
+          <div class="menu-tile" onclick="navigateTo('lencana')">
+            <span class="tile-icon">🏅</span>
+            <h4>Lencana Penjelajah</h4>
+            <p>Koleksi 4 lencana penghargaan</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CAPAIAN PEMBELAJARAN -->
+    <section id="page-cp" class="page-section">
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title">📜 Capaian Pembelajaran (CP)</h2>
+          <span class="badge-kurikulum">IPAS Fase C • Kelas V SD</span>
+        </div>
+
+        <div class="materi-subcard" style="background:#eff6ff; border-color:#93c5fd;">
+          <h3 style="color:#1e40af; margin-bottom:8px;">🔹 Elemen Pemahaman IPAS</h3>
+          <p style="font-size:1.05rem; font-weight:700; color:#1e293b; line-height:1.6;">
+            "Berdasarkan pemahamannya terhadap konsep gelombang (bunyi dan cahaya), peserta didik mendemonstrasikan bagaimana penerapannya dalam kehidupan sehari-hari."
+          </p>
+        </div>
+
+        <div class="materi-subcard" style="background:#f0fdf4; border-color:#86efac;">
+          <h3 style="color:#166534; margin-bottom:8px;">🔹 Elemen Keterampilan Proses</h3>
+          <ol style="padding-left:22px; font-weight:700; line-height:1.8; color:#1e293b;">
+            <li>Mengamati.</li>
+            <li>Mempertanyakan dan memprediksi.</li>
+            <li>Merencanakan dan melakukan penyelidikan.</li>
+            <li>Memproses, menganalisis data dan informasi.</li>
+            <li>Mengevaluasi dan merefleksi.</li>
+            <li>Mengomunikasikan hasil penyelidikan.</li>
+          </ol>
+        </div>
+
+        <h3 style="margin:20px 0 12px; color:#1e3a8a;">🔗 Visualisasi Hubungan CP, TP, Materi, Simulasi, Permainan, dan Evaluasi</h3>
+        <div style="overflow-x:auto;">
+          <table style="width:100%; border-collapse:collapse; font-size:0.9rem; background:#fff;">
+            <thead>
+              <tr style="background:#1e3a8a; color:#fff;">
+                <th style="padding:12px; border:1px solid #cbd5e1;">Kode TP</th>
+                <th style="padding:12px; border:1px solid #cbd5e1;">Bekal Penjelajah (Materi)</th>
+                <th style="padding:12px; border:1px solid #cbd5e1;">Laboratorium Ajaib (Simulasi)</th>
+                <th style="padding:12px; border:1px solid #cbd5e1;">Tantangan Seru (Permainan)</th>
+                <th style="padding:12px; border:1px solid #cbd5e1;">Uji Kehebatan (Evaluasi)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding:10px; border:1px solid #cbd5e1; font-weight:800; background:#fef3c7;">TP 1</td>
+                <td style="padding:10px; border:1px solid #cbd5e1;">Misi 1 – Rahasia Sinar Cahaya</td>
+                <td style="padding:10px; border:1px solid #cbd5e1;">Simulasi 1 – Laboratorium Sinar</td>
+                <td style="padding:10px; border:1px solid #cbd5e1;">Permainan 1 – Pemburu Rahasia Cahaya</td>
+                <td style="padding:10px; border:1px solid #cbd5e1;">Soal Nomor 1 – 5 (5 Soal)</td>
+              </tr>
+              <tr>
+                <td style="padding:10px; border:1px solid #cbd5e1; font-weight:800; background:#fef3c7;">TP 2</td>
+                <td style="padding:10px; border:1px solid #cbd5e1;">Misi 2 – Cahaya dalam Kehidupan</td>
+                <td style="padding:10px; border:1px solid #cbd5e1;">Simulasi 2 – Misi Pantulan Cermin</td>
+                <td style="padding:10px; border:1px solid #cbd5e1;">Permainan 2 – Pecahkan Teka-Teki Cahaya</td>
+                <td style="padding:10px; border:1px solid #cbd5e1;">Soal Nomor 6 – 10 (5 Soal)</td>
+              </tr>
+              <tr>
+                <td style="padding:10px; border:1px solid #cbd5e1; font-weight:800; background:#ccfbf1;">TP 3</td>
+                <td style="padding:10px; border:1px solid #cbd5e1;">Misi 3 – Rahasia di Balik Bunyi</td>
+                <td style="padding:10px; border:1px solid #cbd5e1;">Simulasi 3 – Studio Getaran</td>
+                <td style="padding:10px; border:1px solid #cbd5e1;">Permainan 3 – Detektif Pencari Bunyi</td>
+                <td style="padding:10px; border:1px solid #cbd5e1;">Soal Nomor 11 – 15 (5 Soal)</td>
+              </tr>
+              <tr>
+                <td style="padding:10px; border:1px solid #cbd5e1; font-weight:800; background:#ccfbf1;">TP 4</td>
+                <td style="padding:10px; border:1px solid #cbd5e1;">Misi 4 – Petualangan Gelombang Bunyi</td>
+                <td style="padding:10px; border:1px solid #cbd5e1;">Simulasi 4 – Laboratorium Gelombang</td>
+                <td style="padding:10px; border:1px solid #cbd5e1;">Permainan 4 – Penjelajah Gelombang Bunyi</td>
+                <td style="padding:10px; border:1px solid #cbd5e1;">Soal Nomor 16 – 20 (5 Soal)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TUJUAN PEMBELAJARAN -->
+    <section id="page-tp" class="page-section">
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title">🎯 Tujuan Pembelajaran (TP)</h2>
+          <span class="badge-kurikulum">4 Target Utama Penjelajah</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="materi-subcard" style="border-left:6px solid #f59e0b;">
+            <span class="badge-kurikulum" style="background:#fef3c7; color:#92400e;">☀️ Dunia 1: Negeri Cahaya</span>
+            <h4>TP 1</h4>
+            <p style="font-weight:700; margin:6px 0;">Peserta didik mampu mengidentifikasi dan menjelaskan sifat-sifat cahaya berdasarkan hasil pengamatan dan percobaan sederhana.</p>
+            <p style="font-size:0.88rem; color:#475569;"><strong>Kemampuan yang diharapkan:</strong> Kamu mampu mengenali 5 sifat cahaya (merambat lurus, dipantulkan, dibiaskan, menembus benda bening, dan diuraikan) dari pengamatan langsung.</p>
+          </div>
+
+          <div class="materi-subcard" style="border-left:6px solid #f59e0b;">
+            <span class="badge-kurikulum" style="background:#fef3c7; color:#92400e;">☀️ Dunia 1: Negeri Cahaya</span>
+            <h4>TP 2</h4>
+            <p style="font-weight:700; margin:6px 0;">Peserta didik mampu mendemonstrasikan penerapan sifat-sifat cahaya dalam kehidupan sehari-hari melalui kegiatan simulasi.</p>
+            <p style="font-size:0.88rem; color:#475569;"><strong>Kemampuan yang diharapkan:</strong> Kamu mampu menunjukkan cara kerja cermin kendaraan, periskop, kacamata, lup, dan kaca jendela bening dalam kehidupan sehari-hari.</p>
+          </div>
+
+          <div class="materi-subcard" style="border-left:6px solid #0d9488;">
+            <span class="badge-kurikulum" style="background:#ccfbf1; color:#115e59;">🎵 Dunia 2: Negeri Bunyi</span>
+            <h4>TP 3</h4>
+            <p style="font-weight:700; margin:6px 0;">Peserta didik mampu menjelaskan hubungan getaran dengan bunyi serta sifat-sifat bunyi berdasarkan hasil pengamatan dan percobaan sederhana.</p>
+            <p style="font-size:0.88rem; color:#475569;"><strong>Kemampuan yang diharapkan:</strong> Kamu mampu menjelaskan bahwa bunyi berasal dari benda yang bergetar, merambat lewat medium, dapat dipantulkan/diserap, serta memiliki tinggi-rendah dan kuat-lemah bunyi.</p>
+          </div>
+
+          <div class="materi-subcard" style="border-left:6px solid #0d9488;">
+            <span class="badge-kurikulum" style="background:#ccfbf1; color:#115e59;">🎵 Dunia 2: Negeri Bunyi</span>
+            <h4>TP 4</h4>
+            <p style="font-weight:700; margin:6px 0;">Peserta didik mampu mendemonstrasikan penerapan konsep gelombang bunyi dalam kehidupan sehari-hari melalui kegiatan simulasi.</p>
+            <p style="font-size:0.88rem; color:#475569;"><strong>Kemampuan yang diharapkan:</strong> Kamu mampu memperagakan cara kerja telepon benang, sonar kapal, alat USG medis, dan pemanfaatan pantulan bunyi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BEKAL PENJELAJAH -->
+    <section id="page-bekal" class="page-section">
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title">🎒 Bekal Penjelajah</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-action btn-amber" onclick="showMateri(1)">Misi 1 (TP 1)</button>
+            <button class="btn-action btn-amber" onclick="showMateri(2)">Misi 2 (TP 2)</button>
+            <button class="btn-action btn-teal" onclick="showMateri(3)">Misi 3 (TP 3)</button>
+            <button class="btn-action btn-teal" onclick="showMateri(4)">Misi 4 (TP 4)</button>
+          </div>
+        </div>
+        <div id="materi-container"></div>
+      </div>
+    </section>
+
+    <!-- 5. LABORATORIUM AJAIB -->
+    <section id="page-lab" class="page-section">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">🔬 Laboratorium Ajaib</h2>
+            <p style="font-size:0.9rem; color:#475569; font-weight:600;">Urutan Eksperimen: <strong>1. Hipotesis ➔ 2 &amp; 3. Media &amp; Percobaan ➔ 4. Hasil Pengamatan ➔ 5. Kesimpulan</strong></p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-action btn-amber" onclick="showSimulasi(1)">Simulasi 1 (TP 1)</button>
+            <button class="btn-action btn-amber" onclick="showSimulasi(2)">Simulasi 2 (TP 2)</button>
+            <button class="btn-action btn-teal" onclick="showSimulasi(3)">Simulasi 3 (TP 3)</button>
+            <button class="btn-action btn-teal" onclick="showSimulasi(4)">Simulasi 4 (TP 4)</button>
+          </div>
+        </div>
+        <div id="simulasi-container"></div>
+      </div>
+    </section>
+
+    <!-- 6. TANTANGAN SERU -->
+    <section id="page-tantangan" class="page-section">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">🎮 Tantangan Seru</h2>
+            <p style="font-size:0.92rem; color:#475569; font-weight:600;">Alur Main: <strong>Baca Petunjuk ➔ Mainkan Tantangan ➔ Amati &amp; Jawab ➔ Dapatkan Umpan Balik</strong></p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-action btn-amber" onclick="startGame(1)">Permainan 1 (TP 1)</button>
+            <button class="btn-action btn-amber" onclick="startGame(2)">Permainan 2 (TP 2)</button>
+            <button class="btn-action btn-teal" onclick="startGame(3)">Permainan 3 (TP 3)</button>
+            <button class="btn-action btn-teal" onclick="startGame(4)">Permainan 4 (TP 4)</button>
+          </div>
+        </div>
+        <div id="game-container"></div>
+      </div>
+    </section>
+
+    <!-- 7. UJI KEHEBATAN -->
+    <section id="page-evaluasi" class="page-section">
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title">📝 Uji Kehebatan – Evaluasi Akhir</h2>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <label style="font-size:0.9rem; font-weight:700; color:#475569;">
+              Nilai Ketuntasan (KKM):
+              <input type="number" id="kkm-input" min="50" max="100" value="75" onchange="updateKKM(this.value)" style="width:66px; padding:5px 8px; border-radius:8px; border:2px solid #94a3b8; font-weight:800;">
+            </label>
+          </div>
+        </div>
+        <div id="evaluasi-container"></div>
+      </div>
+    </section>
+
+    <!-- 8. PANDUAN PETUALANGAN -->
+    <section id="page-panduan" class="page-section">
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title">🧭 Panduan Petualangan</h2>
+          <span class="badge-kurikulum">Petunjuk Penggunaan Aplikasi</span>
+        </div>
+        <div class="grid-2">
+          <div class="materi-subcard">
+            <h4>1️⃣ Baca Bekal Penjelajah</h4>
+            <p>Pilih Misi 1–4. Baca bagian pendeknya, lihat gambar, dan baca rangkuman agar siap bereksperimen.</p>
+          </div>
+          <div class="materi-subcard">
+            <h4>2️⃣ Eksperimen di Laboratorium Ajaib</h4>
+            <p>Tulis dugaan awal (Hipotesis), tekan tombol percobaan, amati perubahan animasi/suara, lalu isi kesimpulanmu.</p>
+          </div>
+          <div class="materi-subcard">
+            <h4>3️⃣ Mainkan Tantangan Seru</h4>
+            <p>Baca petunjuk singkat tiap permainan, jawab tantangan atau pasangkan Kolom A dengan Kolom B, dan baca umpan baliknya.</p>
+          </div>
+          <div class="materi-subcard">
+            <h4>4️⃣ Selesaikan Uji Kehebatan</h4>
+            <p>Kerjakan 20 soal evaluasi untuk melihat nilai tiap TP, membuka Lencana Penjelajah, dan memantau Jejak Petualangan.</p>
+          </div>
+        </div>
+        <div class="fact-box">
+          <strong>💡 Tombol Navigasi &amp; Audio di Bagian Atas:</strong><br>
+          • <strong>🔊 Suara Aktif / 🎚️:</strong> Mengaktifkan/menonaktifkan seluruh suara serta mengatur volume Musik Latar dan Efek Suara secara terpisah.<br>
+          • <strong>⬅️ Kembali:</strong> Kembali ke halaman sebelumnya.<br>
+          • <strong>🏠 Beranda:</strong> Langsung menuju Beranda Petualangan.<br>
+          • <strong>🚪 Keluar:</strong> Menyimpan progres dan kembali ke halaman pembuka.
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. JEJAK PETUALANGAN -->
+    <section id="page-jejak" class="page-section">
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title">📈 Jejak Petualangan</h2>
+          <button class="btn-nav btn-exit" onclick="resetProgressConfirm()">🔄 Reset Data Belajar</button>
+        </div>
+        <div id="jejak-container"></div>
+      </div>
+    </section>
+
+    <!-- 10. LENCANA PENJELAJAH -->
+    <section id="page-lencana" class="page-section">
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title">🏅 Lencana Penjelajah</h2>
+          <span class="badge-kurikulum">Koleksi Penghargaan Ilmuwan Cilik</span>
+        </div>
+        <p style="margin-bottom:16px; color:#475569; font-weight:600;">Kumpulkan keempat lencana dengan menyelesaikan misi, simulasi, permainan, dan meraih nilai tuntas pada Uji Kehebatan!</p>
+        <div class="grid-4" id="lencana-container"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- MODAL KONFIRMASI KELUAR -->
+<div class="modal-backdrop" id="exit-modal">
+  <div class="modal-box">
+    <div style="font-size:3rem; margin-bottom:8px;">🚪</div>
+    <h3 style="color:#1e3a8a; margin-bottom:8px;" id="exit-modal-title">Akhiri Sesi Petualangan?</h3>
+    <p style="color:#475569; font-size:0.95rem; margin-bottom:18px;" id="exit-modal-msg">
+      Tenang saja! Seluruh skor, jejak belajar, dan lencanamu sudah tersimpan otomatis di perangkat ini.
+    </p>
+    <div style="display:flex; justify-content:center; gap:10px;">
+      <button class="btn-action btn-outline" onclick="closeExitModal()">Batal</button>
+      <button class="btn-action btn-red" onclick="confirmExit()">Ya, Keluar ke Halaman Pembuka</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================================
+   1. KURIKULUM BAKU (CP & TP - REDAKSI TETAP DAN UTUH)
+   ========================================================================= */
+const TP_DATA = {
+  1: {
+    code: "TP 1",
+    text: "Peserta didik mampu mengidentifikasi dan menjelaskan sifat-sifat cahaya berdasarkan hasil pengamatan dan percobaan sederhana."
+  },
+  2: {
+    code: "TP 2",
+    text: "Peserta didik mampu mendemonstrasikan penerapan sifat-sifat cahaya dalam kehidupan sehari-hari melalui kegiatan simulasi."
+  },
+  3: {
+    code: "TP 3",
+    text: "Peserta didik mampu menjelaskan hubungan getaran dengan bunyi serta sifat-sifat bunyi berdasarkan hasil pengamatan dan percobaan sederhana."
+  },
+  4: {
+    code: "TP 4",
+    text: "Peserta didik mampu mendemonstrasikan penerapan konsep gelombang bunyi dalam kehidupan sehari-hari melalui kegiatan simulasi."
+  }
+};
+
+function renderTPBanner(tpNum) {
+  const tp = TP_DATA[tpNum];
+  return `<div class="tp-banner"><strong>${tp.code}</strong> ${tp.text}</div>`;
+}
+
+/* =========================================================================
+   2A. STATE & LOCAL STORAGE MANAGEMENT
+   ========================================================================= */
+const STORAGE_KEY = "jelajah_sains_v4_state";
+
+let appState = {
+  kkm: 75,
+  materiRead: [false, false, false, false],
+  simDone: [false, false, false, false],
+  gameScores: [null, null, null, null],
+  evalResult: null,
+  audioEnabled: true,
+  bgmVolume: 0.35,
+  sfxVolume: 0.75
+};
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("jelajah_sains_v3_state");
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      appState = { ...appState, ...parsed };
+    }
+  } catch (e) {}
+  const kkmEl = document.getElementById("kkm-input");
+  if (kkmEl) kkmEl.value = appState.kkm || 75;
+  syncAudioUI();
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+  } catch (e) {}
+  updateDashboardStats();
+}
+
+/* =========================================================================
+   2B. SISTEM AUDIO GLOBAL & EFEK SUARA KONTEKSTUAL (WEB AUDIO API)
+   ========================================================================= */
+let audioCtx = null;
+let bgmTimerId = null;
+let bgmStepIndex = 0;
+let lastSfxTime = 0;
+let unlockedBadgeNames = new Set();
+
+const ADVENTURE_MELODY = [
+  { freq: 523.25, dur: 0.24 },
+  { freq: 659.25, dur: 0.24 },
+  { freq: 783.99, dur: 0.24 },
+  { freq: 659.25, dur: 0.24 },
+  { freq: 587.33, dur: 0.24 },
+  { freq: 698.46, dur: 0.24 },
+  { freq: 880.00, dur: 0.32 },
+  { freq: 783.99, dur: 0.28 }
+];
+
+function ensureAudioCtx() {
+  if (!audioCtx) {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (Ctx) audioCtx = new Ctx();
+  }
+  if (audioCtx && audioCtx.state === "suspended") {
+    audioCtx.resume().catch(() => {});
+  }
+}
+
+function syncAudioUI() {
+  const btn = document.getElementById("btn-global-sound");
+  const icon = document.getElementById("global-sound-icon");
+  const lbl = document.getElementById("global-sound-label");
+  const bgmSlider = document.getElementById("bgm-vol-slider");
+  const sfxSlider = document.getElementById("sfx-vol-slider");
+  const bgmLbl = document.getElementById("bgm-vol-label");
+  const sfxLbl = document.getElementById("sfx-vol-label");
+
+  if (btn && icon && lbl) {
+    btn.classList.toggle("muted", !appState.audioEnabled);
+    icon.textContent = appState.audioEnabled ? "🔊" : "🔇";
+    lbl.textContent = appState.audioEnabled ? "Suara Aktif" : "Suara Mati";
+  }
+  const bgmPct = Math.round((appState.bgmVolume ?? 0.35) * 100);
+  const sfxPct = Math.round((appState.sfxVolume ?? 0.75) * 100);
+  if (bgmSlider) bgmSlider.value = bgmPct;
+  if (sfxSlider) sfxSlider.value = sfxPct;
+  if (bgmLbl) bgmLbl.textContent = bgmPct + "%";
+  if (sfxLbl) sfxLbl.textContent = sfxPct + "%";
+}
+
+function toggleGlobalSound() {
+  ensureAudioCtx();
+  appState.audioEnabled = !appState.audioEnabled;
+  syncAudioUI();
+  saveState();
+  if (appState.audioEnabled) {
+    playSfx("click", true);
+    updateAdventureBgmForPage(currentPage);
+  } else {
+    stopAdventureBgm();
+  }
+}
+
+function toggleAudioPopover(ev) {
+  ev.stopPropagation();
+  ensureAudioCtx();
+  const pop = document.getElementById("audio-popover");
+  if (pop) pop.classList.toggle("open");
+}
+
+document.addEventListener("click", () => {
+  const pop = document.getElementById("audio-popover");
+  if (pop) pop.classList.remove("open");
+});
+
+function setBgmVolume(val) {
+  ensureAudioCtx();
+  const pct = Math.max(0, Math.min(100, Number(val) || 0));
+  appState.bgmVolume = pct / 100;
+  syncAudioUI();
+  saveState();
+  updateAdventureBgmForPage(currentPage);
+}
+
+function setSfxVolume(val) {
+  ensureAudioCtx();
+  const pct = Math.max(0, Math.min(100, Number(val) || 0));
+  appState.sfxVolume = pct / 100;
+  syncAudioUI();
+  saveState();
+  playSfx("tap", true);
+}
+
+function startAdventureBgm() {
+  if (!appState.audioEnabled || appState.bgmVolume <= 0.005) {
+    stopAdventureBgm();
+    return;
+  }
+  if (bgmTimerId) return;
+  try {
+    ensureAudioCtx();
+    bgmTimerId = setInterval(() => {
+      if (!appState.audioEnabled || appState.bgmVolume <= 0.005 || currentPage !== "beranda") {
+        return;
+      }
+      if (!audioCtx || audioCtx.state === "suspended") return;
+      const note = ADVENTURE_MELODY[bgmStepIndex % ADVENTURE_MELODY.length];
+      bgmStepIndex++;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const peak = Math.min(0.08, appState.bgmVolume * 0.075);
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(note.freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(peak, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + note.dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + note.dur + 0.02);
+    }, 360);
+  } catch (e) {}
+}
+
+function stopAdventureBgm() {
+  if (bgmTimerId) {
+    clearInterval(bgmTimerId);
+    bgmTimerId = null;
+  }
+}
+
+function updateAdventureBgmForPage(pageId) {
+  if (pageId === "beranda" && appState.audioEnabled && appState.bgmVolume > 0.005) {
+    startAdventureBgm();
+  } else {
+    stopAdventureBgm();
+  }
+}
+
+function playSfx(type = "click", force = false) {
+  if (!appState.audioEnabled || appState.sfxVolume <= 0.005) return;
+  const nowMs = performance.now();
+  if (!force && nowMs - lastSfxTime < 90) return;
+  lastSfxTime = nowMs;
+
+  try {
+    ensureAudioCtx();
+    if (!audioCtx) return;
+    const vol = Math.min(0.26, appState.sfxVolume * 0.24);
+    const t0 = audioCtx.currentTime;
+
+    const tone = (freq, startOffset, dur, wave = "sine", peakGain = vol) => {
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = wave;
+      osc.frequency.setValueAtTime(freq, t0 + startOffset);
+      g.gain.setValueAtTime(0.0001, t0 + startOffset);
+      g.gain.linearRampToValueAtTime(peakGain, t0 + startOffset + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + startOffset + dur);
+      osc.connect(g);
+      g.connect(audioCtx.destination);
+      osc.start(t0 + startOffset);
+      osc.stop(t0 + startOffset + dur + 0.02);
+    };
+
+    if (type === "tap") {
+      tone(660, 0, 0.09, "sine", vol * 0.7);
+    } else if (type === "open") {
+      tone(440, 0, 0.11, "sine", vol * 0.8);
+      tone(587.33, 0.07, 0.13, "sine", vol * 0.85);
+    } else if (type === "correct") {
+      tone(523.25, 0, 0.12, "triangle", vol);
+      tone(659.25, 0.09, 0.12, "triangle", vol);
+      tone(783.99, 0.18, 0.22, "triangle", vol);
+    } else if (type === "wrong") {
+      tone(311.13, 0, 0.15, "sawtooth", vol * 0.55);
+      tone(246.94, 0.12, 0.22, "sawtooth", vol * 0.5);
+    } else if (type === "complete") {
+      tone(523.25, 0, 0.12, "triangle", vol);
+      tone(659.25, 0.1, 0.12, "triangle", vol);
+      tone(783.99, 0.2, 0.14, "triangle", vol);
+      tone(1046.5, 0.32, 0.28, "triangle", vol);
+    } else if (type === "badge") {
+      tone(587.33, 0, 0.12, "triangle", vol);
+      tone(783.99, 0.1, 0.12, "triangle", vol);
+      tone(987.77, 0.2, 0.14, "triangle", vol);
+      tone(1174.66, 0.32, 0.34, "sine", vol);
+    } else {
+      tone(520, 0, 0.09, "sine", vol * 0.75);
+    }
+  } catch (e) {}
+}
+
+function updateKKM(val) {
+  let num = parseInt(val, 10);
+  if (isNaN(num) || num < 50) num = 50;
+  if (num > 100) num = 100;
+  appState.kkm = num;
+  document.getElementById("kkm-input").value = num;
+  saveState();
+  if (document.getElementById("page-jejak").classList.contains("active")) renderJejak();
+  if (document.getElementById("page-lencana").classList.contains("active")) renderLencana();
+  if (appState.evalResult && document.getElementById("page-evaluasi").classList.contains("active")) {
+    renderEvalSummary(appState.evalResult);
+  }
+}
+
+/* =========================================================================
+   3. NAVIGASI WAJIB (KEMBALI, BERANDA, KELUAR) & RIWAYAT HALAMAN
+   ========================================================================= */
+let navHistory = ["beranda"];
+let currentPage = "beranda";
+let evalInProgress = false;
+let simAnimId = null;
+
+function startApp() {
+  ensureAudioCtx();
+  playSfx("open", true);
+  document.getElementById("splash-screen").style.display = "none";
+  document.getElementById("app-shell").style.display = "flex";
+  navHistory = ["beranda"];
+  navigateTo("beranda", false);
+}
+
+function navigateTo(pageId, pushHistory = true) {
+  if (evalInProgress && currentPage === "evaluasi" && pageId !== "evaluasi") {
+    const ok = confirm("⚠️ Kamu sedang mengerjakan Uji Kehebatan! Jika meninggalkan halaman sekarang, jawaban evaluasi yang belum selesai tidak akan tersimpan. Tetap pindah halaman?");
+    if (!ok) return;
+    evalInProgress = false;
+  }
+
+  if (pageId !== "lab") {
+    stopSim4Audio();
+  }
+  if (simAnimId) {
+    cancelAnimationFrame(simAnimId);
+    simAnimId = null;
+  }
+
+  if (pushHistory && currentPage !== pageId) {
+    navHistory.push(pageId);
+  }
+  currentPage = pageId;
+
+  if (pageId === "cp" || pageId === "tp" || pageId === "panduan") {
+    playSfx("open");
+  } else if (pageId === "jejak") {
+    playSfx("complete");
+  } else if (pageId !== "lab" && pageId !== "beranda") {
+    playSfx("click");
+  }
+  updateAdventureBgmForPage(pageId);
+
+  document.querySelectorAll(".page-section").forEach(sec => sec.classList.remove("active"));
+  const target = document.getElementById("page-" + pageId);
+  if (target) target.classList.add("active");
+
+  document.querySelectorAll(".menu-pill").forEach(pill => {
+    pill.classList.toggle("active", pill.dataset.page === pageId);
+  });
+
+  if (pageId === "bekal") showMateri(1);
+  if (pageId === "lab") showSimulasi(1);
+  if (pageId === "tantangan") renderGameHub();
+  if (pageId === "evaluasi") renderEvaluasiStart();
+  if (pageId === "jejak") renderJejak();
+  if (pageId === "lencana") renderLencana();
+  updateDashboardStats();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function goBack() {
+  playSfx("tap");
+  if (navHistory.length > 1) {
+    navHistory.pop();
+    const prev = navHistory[navHistory.length - 1];
+    navigateTo(prev, false);
+  } else {
+    navigateTo("beranda", false);
+  }
+}
+
+function requestExit() {
+  playSfx("tap");
+  saveState();
+  const titleEl = document.getElementById("exit-modal-title");
+  const msgEl = document.getElementById("exit-modal-msg");
+  if (evalInProgress && currentPage === "evaluasi") {
+    titleEl.textContent = "⚠️ Peringatan Evaluasi Berlangsung!";
+    msgEl.textContent = "Kamu sedang mengerjakan Uji Kehebatan! Jika keluar sekarang, progres soal evaluasi saat ini belum tersimpan. Yakin ingin mengakhiri sesi?";
+  } else {
+    titleEl.textContent = "🚪 Akhiri Sesi Petualangan?";
+    msgEl.textContent = "Tenang saja! Seluruh skor, jejak belajar, dan lencanamu sudah tersimpan otomatis di perangkat ini.";
+  }
+  document.getElementById("exit-modal").classList.add("open");
+}
+
+function closeExitModal() {
+  playSfx("tap");
+  document.getElementById("exit-modal").classList.remove("open");
+}
+
+function confirmExit() {
+  playSfx("tap", true);
+  closeExitModal();
+  evalInProgress = false;
+  stopAdventureBgm();
+  stopSim4Audio();
+  if (simAnimId) cancelAnimationFrame(simAnimId);
+  saveState();
+  document.getElementById("app-shell").style.display = "none";
+  document.getElementById("splash-screen").style.display = "flex";
+}
+
+/* =========================================================================
+   4. BEKAL PENJELAJAH – 4 MATERI LENGKAP (TP 1 – TP 4)
+   ========================================================================= */
+const MATERI_CONTENT = {
+  1: {
+    tp: 1,
+    title: "MISI 1 – RAHASIA SINAR CAHAYA",
+    goal: "Mengidentifikasi dan menjelaskan 5 sifat cahaya melalui pengamatan benda-benda di sekitar kita.",
+    svg: `<svg width="100%" height="120" viewBox="0 0 600 120">
+      <rect width="600" height="120" rx="16" fill="#fef3c7"/>
+      <circle cx="60" cy="60" r="28" fill="#f59e0b"/>
+      <line x1="92" y1="60" x2="210" y2="60" stroke="#f59e0b" stroke-width="6" stroke-dasharray="10,6"/>
+      <text x="115" y="45" font-size="13" font-weight="bold" fill="#92400e">1. Merambat Lurus</text>
+      <rect x="240" y="25" width="12" height="70" fill="#38bdf8"/>
+      <line x1="252" y1="60" x2="310" y2="30" stroke="#0284c7" stroke-width="4"/>
+      <text x="235" y="112" font-size="12" font-weight="bold" fill="#0369a1">2. Dipantulkan</text>
+      <rect x="355" y="25" width="55" height="70" rx="8" fill="#bae6fd" opacity="0.7" stroke="#0284c7" stroke-width="2"/>
+      <line x1="340" y1="45" x2="380" y2="60" stroke="#d97706" stroke-width="4"/>
+      <line x1="380" y1="60" x2="420" y2="82" stroke="#d97706" stroke-width="4"/>
+      <text x="348" y="112" font-size="12" font-weight="bold" fill="#0369a1">3. Dibiaskan</text>
+      <polygon points="490,25 460,90 520,90" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+      <line x1="505" y1="55" x2="575" y2="40" stroke="#ef4444" stroke-width="4"/>
+      <line x1="508" y1="62" x2="575" y2="62" stroke="#22c55e" stroke-width="4"/>
+      <line x1="511" y1="69" x2="575" y2="84" stroke="#3b82f6" stroke-width="4"/>
+      <text x="468" y="112" font-size="12" font-weight="bold" fill="#7c3aed">5. Diuraikan</text>
+    </svg>`,
+    sections: [
+      { h: "1. Cahaya Merambat Lurus", p: "Cahaya bergerak lurus ke depan. Contoh: sinar matahari yang masuk lewat celah jendela dan bayangan benda." },
+      { h: "2. Cahaya Dapat Dipantulkan", p: "Cahaya yang mengenai permukaan rata dan mengilap seperti cermin akan memantul. Contoh: pantulan wajah pada cermin." },
+      { h: "3. Cahaya Dapat Dibiaskan", p: "Arah cahaya membelok saat melewati dua medium berbeda, seperti udara ke air. Contoh: pensil tampak bengkok di dalam gelas berisi air." },
+      { h: "4. Cahaya Dapat Menembus Benda Bening", p: "Cahaya menembus kaca bening dan air jernih, tetapi terhalang benda gelap sehingga membentuk bayangan." },
+      { h: "5. Cahaya Dapat Diuraikan Menjadi Berbagai Warna", p: "Cahaya putih tersusun dari tujuh warna pelangi. Saat melewati prisma atau tetesan air hujan, cahaya terurai menjadi warna-warni pelangi." }
+    ],
+    fact: "Cahaya dapat merambat tanpa memerlukan medium (bahkan di ruang hampa luar angkasa) dengan cepat!",
+    summary: "Cahaya merambat lurus, dapat dipantulkan, dibiaskan saat melewati dua medium berbeda, menembus benda bening, dan diuraikan menjadi berbagai warna.",
+    simId: 1,
+    gameId: 1
+  },
+  2: {
+    tp: 2,
+    title: "MISI 2 – CAHAYA DALAM KEHIDUPAN",
+    goal: "Menghubungkan sifat-sifat cahaya dengan kegunaan alat dalam kehidupan sehari-hari.",
+    svg: `<svg width="100%" height="110" viewBox="0 0 600 110">
+      <rect width="600" height="110" rx="16" fill="#fffbeb"/>
+      <rect x="40" y="20" width="65" height="70" rx="12" fill="#bae6fd" stroke="#0284c7" stroke-width="3"/>
+      <text x="35" y="104" font-size="12" font-weight="bold" fill="#1e293b">Cermin Datar</text>
+      <path d="M180,25 L215,25 L215,85 L250,85 L250,65 L235,65 L235,20 L180,20 Z" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+      <text x="188" y="104" font-size="12" font-weight="bold" fill="#1e293b">Periskop</text>
+      <circle cx="360" cy="48" r="24" fill="#e0f2fe" stroke="#0284c7" stroke-width="4"/>
+      <line x1="378" y1="66" x2="402" y2="90" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>
+      <text x="330" y="104" font-size="12" font-weight="bold" fill="#1e293b">Lup (Lensa)</text>
+      <rect x="470" y="22" width="85" height="62" rx="8" fill="#e0f2fe" stroke="#38bdf8" stroke-width="3"/>
+      <text x="468" y="104" font-size="12" font-weight="bold" fill="#1e293b">Kaca Bening</text>
+    </svg>`,
+    sections: [
+      { h: "1. Cermin untuk Melihat Bayangan", p: "Cermin datar memantulkan cahaya secara teratur sehingga kita dapat melihat bayangan diri dengan jelas." },
+      { h: "2. Cermin Kendaraan", p: "Spion kendaraan memakai cermin cembung agar pandangan ke belakang lebih luas." },
+      { h: "3. Periskop", p: "Periskop memakai cermin miring untuk memantulkan cahaya dari atas ke mata pengamat." },
+      { h: "4. Kacamata dan Lensa", p: "Lensa kacamata membiaskan cahaya agar bayangan jatuh tepat di mata." },
+      { h: "5. Lup atau Kaca Pembesar", p: "Lup membiaskan cahaya melalui lensa cembung sehingga benda kecil tampak lebih besar." },
+      { h: "6. Pemanfaatan Benda Bening", p: "Kaca jendela dan akuarium memakai bahan bening agar cahaya dapat menembus masuk." }
+    ],
+    fact: "Cermin cembung juga dipasang di tikungan jalan agar pengendara bisa melihat arah berlawanan.",
+    summary: "Pemantulan cahaya dipakai pada cermin dan periskop, pembiasan dipakai pada lensa kacamata dan lup, dan benda bening dipakai agar cahaya dapat menembus.",
+    simId: 2,
+    gameId: 2
+  },
+  3: {
+    tp: 3,
+    title: "MISI 3 – RAHASIA DI BALIK BUNYI",
+    goal: "Menjelaskan hubungan getaran dengan bunyi serta sifat-sifat bunyi.",
+    svg: `<svg width="100%" height="110" viewBox="0 0 600 110">
+      <rect width="600" height="110" rx="16" fill="#ccfbf1"/>
+      <circle cx="80" cy="55" r="30" fill="#f59e0b" stroke="#b45309" stroke-width="3"/>
+      <line x1="80" y1="15" x2="80" y2="95" stroke="#1e293b" stroke-width="3"/>
+      <text x="48" y="104" font-size="12" font-weight="bold" fill="#115e59">Senar Gitar</text>
+      <path d="M210,30 L210,75 M230,30 L230,75 M210,75 L230,75 M220,75 L220,92" stroke="#0f766e" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <text x="188" y="104" font-size="12" font-weight="bold" fill="#115e59">Garpu Tala</text>
+      <path d="M320,55 Q340,20 360,55 T400,55 T440,55" fill="none" stroke="#0d9488" stroke-width="4"/>
+      <text x="330" y="104" font-size="12" font-weight="bold" fill="#115e59">Gelombang Bunyi</text>
+      <polygon points="500,40 520,40 545,22 545,88 520,70 500,70" fill="#1e3a8a"/>
+      <text x="498" y="104" font-size="12" font-weight="bold" fill="#115e59">Speaker</text>
+    </svg>`,
+    sections: [
+      { h: "1. Bunyi Berasal dari Benda yang Bergetar", p: "Bunyi selalu muncul karena ada benda yang bergetar. Jika getaran berhenti, bunyi juga berhenti." },
+      { h: "2. Sumber-Sumber Bunyi", p: "Contoh sumber bunyi: gitar, drum, lonceng, garpu tala, speaker, dan telepon benang." },
+      { h: "3. Merambat Melalui Zat Padat, Cair, dan Gas", p: "Bunyi butuh medium untuk merambat. Bunyi merambat paling cepat lewat zat padat, lalu cair, lalu gas. Di ruang hampa bunyi tidak dapat merambat!" },
+      { h: "4. Bunyi Dapat Dipantulkan dan Diserap", p: "Bunyi memantul pada dinding keras, dan diserap oleh benda lunak seperti busa dan karpet." },
+      { h: "5. Tinggi dan Rendah Bunyi", p: "Tinggi-rendah bunyi berhubungan dengan frekuensi (cepat-lambatnya getaran)." },
+      { h: "6. Kuat dan Lemah Bunyi", p: "Kuat-lemah bunyi berhubungan dengan amplitudo (besar-kecilnya getaran)." }
+    ],
+    fact: "Di ruang hampa tidak ada udara untuk merambatkan bunyi, sehingga bunyi tidak terdengar.",
+    summary: "Bunyi berasal dari getaran dan memerlukan medium (padat, cair, gas). Frekuensi menentukan tinggi-rendah bunyi, dan amplitudo menentukan kuat-lemah bunyi.",
+    simId: 3,
+    gameId: 3
+  },
+  4: {
+    tp: 4,
+    title: "MISI 4 – PETUALANGAN GELOMBANG BUNYI",
+    goal: "Memahami penerapan konsep gelombang bunyi dalam kehidupan sehari-hari dan teknologi.",
+    svg: `<svg width="100%" height="110" viewBox="0 0 600 110">
+      <rect width="600" height="110" rx="16" fill="#e0f2fe"/>
+      <rect x="45" y="38" width="40" height="35" rx="6" fill="#f59e0b"/>
+      <line x1="85" y1="55" x2="185" y2="55" stroke="#1e293b" stroke-width="3" stroke-dasharray="6,4"/>
+      <rect x="185" y="38" width="40" height="35" rx="6" fill="#f59e0b"/>
+      <text x="85" y="96" font-size="12" font-weight="bold" fill="#1e3a8a">Telepon Benang</text>
+      <polygon points="310,32 395,32 380,52 325,52" fill="#0284c7"/>
+      <path d="M352,55 L352,85" stroke="#0284c7" stroke-width="3" stroke-dasharray="4,4"/>
+      <text x="315" y="100" font-size="12" font-weight="bold" fill="#1e3a8a">Sonar Kapal</text>
+      <rect x="465" y="25" width="75" height="52" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
+      <path d="M480,52 Q502,34 524,52" stroke="#34d399" stroke-width="3" fill="none"/>
+      <text x="468" y="98" font-size="12" font-weight="bold" fill="#1e3a8a">USG Ultrasonik</text>
+    </svg>`,
+    sections: [
+      { h: "1. Perambatan Bunyi", p: "Gelombang bunyi bergerak mendorong partikel medium dari sumber bunyi ke penerima." },
+      { h: "2. Telepon Benang", p: "Getaran suara merambat lewat benang yang tegang (zat padat) ke gelas temanmu." },
+      { h: "3. Penggunaan Sonar", p: "Kapal mengirim bunyi ke dasar laut dan menghitung waktu pantulannya untuk mengukur kedalaman laut." },
+      { h: "4. Gelombang Ultrasonik pada USG", p: "USG memakai gelombang bunyi berfrekuensi sangat tinggi (ultrasonik) yang dipantulkan tubuh menjadi gambar." },
+      { h: "5. Pemanfaatan Pantulan Bunyi", p: "Pantulan bunyi dipakai untuk mendeteksi kedalaman/jarak, sedangkan peredam memakai bahan lunak agar tidak bergema." },
+      { h: "6. Penerapan dalam Teknologi & Sehari-hari", p: "Mulai dari pengeras suara, alat ukur kedalaman laut, hingga pemeriksaan kesehatan USG semuanya memakai prinsip gelombang bunyi." }
+    ],
+    fact: "Sonar dan USG sama-sama memanfaatkan pantulan gelombang bunyi, tetapi USG memakai frekuensi ultrasonik yang jauh lebih tinggi.",
+    summary: "Gelombang bunyi diterapkan pada telepon benang (zat padat), sonar kapal (pantulan bunyi di air), USG (gelombang ultrasonik), dan pengaturan ruang bunyi.",
+    simId: 4,
+    gameId: 4
+  }
+};
+
+function showMateri(num) {
+  appState.materiRead[num - 1] = true;
+  saveState();
+  playSfx("open");
+
+  const m = MATERI_CONTENT[num];
+  const html = `
+    ${renderTPBanner(m.tp)}
+    <h3 style="font-size:1.45rem; color:#1e3a8a; margin-bottom:6px;">${m.title}</h3>
+    <p style="font-weight:700; color:#0d9488; margin-bottom:14px;">🎯 Tujuan Kegiatan: ${m.goal}</p>
+    <div style="margin-bottom:16px;">${m.svg}</div>
+    ${m.sections.map(s => `
+      <div class="materi-subcard">
+        <h4>${s.h}</h4>
+        <p style="line-height:1.6; color:#334155;">${s.p}</p>
+      </div>
+    `).join("")}
+    <div class="fact-box">
+      <strong>🌟 Fakta Menarik:</strong><br>${m.fact}
+    </div>
+    <div class="summary-box">
+      <strong>📌 Rangkuman:</strong><br>${m.summary}
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:16px;">
+      <button class="btn-action btn-purple" onclick="navigateTo('lab'); showSimulasi(${m.simId});">
+        🔬 Ke Simulasi Terkait
+      </button>
+      <button class="btn-action btn-green" onclick="navigateTo('tantangan'); startGame(${m.gameId});">
+        🎮 Ke Permainan Terkait
+      </button>
+    </div>
+  `;
+  document.getElementById("materi-container").innerHTML = html;
+}
+
+/* =========================================================================
+   5. LABORATORIUM AJAIB – 5 TAHAP TERURUT & AUDIO NYATA CHROME
+   ========================================================================= */
+let simState = {
+  s1Mode: "urai",
+  s1TorchOn: false,
+  s1DispersionProgress: 0,
+  s1Pos: 50,
+  s2MirrorX: 380,
+  s2Angle: 45,
+  s2Preset: "satu",
+  s3Obj: "gitar",
+  s3Freq: 440,
+  s3Amp: 60,
+  s3Medium: "udara",
+  s4PresetName: "Sedang (440 Hz)",
+  s4Freq: 440,
+  s4Amp: 55,
+  s4Medium: "udara",
+  s4App: "gelombang",
+  s4SoundPlaying: false
+};
+
+let s4Osc = null;
+let s4Gain = null;
+
+function playShortTone(freq, duration = 0.35, gainVal = 0.22) {
+  if (!appState.audioEnabled || appState.sfxVolume <= 0.005) return;
+  try {
+    ensureAudioCtx();
+    if (!audioCtx || gainVal <= 0.001) return;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    const scaledGain = Math.min(0.32, gainVal * (0.4 + appState.sfxVolume * 0.7));
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(scaledGain, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  } catch (e) {}
+}
+
+function startSim4Audio() {
+  try {
+    ensureAudioCtx();
+    stopSim4Audio(false);
+    if (!appState.audioEnabled) {
+      simState.s4SoundPlaying = true;
+      updateSim4AudioStatus("🔇 Suara global sedang nonaktif. Klik tombol 'Suara Aktif' di atas untuk mendengarkan audio.");
+      return;
+    }
+    if (simState.s4Medium === "hampa") {
+      simState.s4SoundPlaying = true;
+      updateSim4AudioStatus("🔇 Ruang hampa: tidak ada medium udara/air/padat, sehingga gelombang bunyi tidak dapat merambat.");
+      return;
+    }
+    if (!audioCtx) return;
+    s4Osc = audioCtx.createOscillator();
+    s4Gain = audioCtx.createGain();
+    const audibleFreq = simState.s4Freq > 1200 ? 1200 : Math.max(110, simState.s4Freq);
+    const vol = Math.min(0.35, Math.max(0.03, (simState.s4Amp / 100) * 0.32));
+
+    s4Osc.type = simState.s4App === "sonar" ? "triangle" : "sine";
+    s4Osc.frequency.setValueAtTime(audibleFreq, audioCtx.currentTime);
+    s4Gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+
+    s4Osc.connect(s4Gain);
+    s4Gain.connect(audioCtx.destination);
+    s4Osc.start();
+    simState.s4SoundPlaying = true;
+    updateSim4AudioStatus(`🔊 Suara sedang diputar (${simState.s4PresetName}, Medium: ${simState.s4Medium.toUpperCase()}).`);
+  } catch (e) {
+    updateSim4AudioStatus("⚠️ Klik tombol Putar Suara lagi agar browser mengizinkan audio.");
+  }
+}
+
+function stopSim4Audio(updateText = true) {
+  simState.s4SoundPlaying = false;
+  try {
+    if (s4Osc) {
+      s4Osc.stop();
+      s4Osc.disconnect();
+      s4Osc = null;
+    }
+    if (s4Gain) {
+      s4Gain.disconnect();
+      s4Gain = null;
+    }
+  } catch (e) {}
+  if (updateText) {
+    updateSim4AudioStatus("⏹️ Suara dihentikan.");
+  }
+}
+
+function updateSim4AudioStatus(msg) {
+  const el = document.getElementById("s4-audio-status");
+  if (el) el.textContent = msg;
+}
+
+function applySim4Preset(label, freq, amp, medium, appType) {
+  playSfx("tap");
+  simState.s4PresetName = label;
+  simState.s4Freq = freq;
+  simState.s4Amp = amp;
+  if (medium) simState.s4Medium = medium;
+  if (appType) simState.s4App = appType;
+  if (simState.s4SoundPlaying) {
+    startSim4Audio();
+  } else {
+    playShortTone(Math.min(1200, freq), 0.35, simState.s4Medium === "hampa" ? 0 : (amp / 100) * 0.25);
+  }
+}
+
+function markSimDone(num) {
+  appState.simDone[num - 1] = true;
+  saveState();
+  playSfx("tap");
+}
+
+function showSimulasi(num) {
+  stopSim4Audio();
+  if (simAnimId) cancelAnimationFrame(simAnimId);
+  markSimDone(num);
+  const container = document.getElementById("simulasi-container");
+
+  if (num === 1) {
+    container.innerHTML = `
+      ${renderTPBanner(1)}
+      <h3 style="color:#1e3a8a; margin-bottom:10px;">🔬 SIMULASI 1 – LABORATORIUM SINAR</h3>
+
+      <div class="lab-step-card">
+        <span class="lab-step-badge">1. Hipotesis (Dugaan Awal)</span>
+        <p class="step-guide">Sebelum percobaan dimulai, apa dugaanmu saat cahaya putih senter diarahkan ke prisma kaca atau percobaan cahaya lainnya?</p>
+        <select id="s1-hyp-select" class="lab-input-box" onchange="playSfx('tap')">
+          <option value="">-- Pilih dugaan awalmu --</option>
+          <option value="urai">Cahaya putih akan terurai menjadi warna-warni pelangi saat melewati prisma</option>
+          <option value="lurus">Cahaya merambat lurus jika melewati celah yang sejajar</option>
+          <option value="pantul">Cahaya akan dipantulkan oleh cermin</option>
+        </select>
+        <input type="text" id="s1-hyp-note" class="lab-input-box" placeholder="Atau tulis dugaanmu sendiri di sini...">
+      </div>
+
+      <div class="lab-step-card">
+        <span class="lab-step-badge">2 &amp; 3. Media Pengamatan &amp; Percobaan</span>
+        <p class="step-guide">Pilih jenis percobaan, tekan tombol <strong>Nyalakan Senter</strong>, lalu amati prosesnya! Tekan <strong>Ulangi Percobaan</strong> untuk memulai ulang animasi.</p>
+
+        <div class="sim-controls">
+          <button class="btn-action btn-purple" onclick="setSim1Mode('urai')">🌈 Penguraian Cahaya (Prisma)</button>
+          <button class="btn-action btn-amber" onclick="setSim1Mode('lurus')">📏 Merambat Lurus</button>
+          <button class="btn-action btn-amber" onclick="setSim1Mode('pantul')">🪞 Dipantulkan</button>
+          <button class="btn-action btn-amber" onclick="setSim1Mode('bias')">💧 Dibiaskan</button>
+          <button class="btn-action btn-amber" onclick="setSim1Mode('bening')">🪟 Tembus Benda Bening</button>
+        </div>
+
+        <div class="sim-controls" style="background:#fffbeb; border-color:#fcd34d;">
+          <button class="btn-action btn-green" onclick="toggleSim1Torch(true)">🔦 Nyalakan Senter</button>
+          <button class="btn-action btn-red" onclick="toggleSim1Torch(false)">💡 Matikan Senter</button>
+          <button class="btn-action btn-outline" onclick="resetSim1Experiment()">🔄 Ulangi Percobaan</button>
+          <label style="font-weight:800; margin-left:auto;">Atur Posisi/Sudut:
+            <input type="range" min="15" max="85" value="${simState.s1Pos}" oninput="simState.s1Pos=Number(this.value)">
+          </label>
+        </div>
+
+        <div class="sim-stage-banner">
+          <span>🧪 Ruang Eksperimen Cahaya</span>
+          <span id="s1-status-label">Status Senter: ${simState.s1TorchOn ? "MENYALA" : "MATI"}</span>
+        </div>
+        <div class="sim-canvas-wrap">
+          <canvas id="simCanvas1" class="sim-canvas" width="780" height="310"></canvas>
+        </div>
+      </div>
+
+      <div class="lab-step-card">
+        <span class="lab-step-badge">4. Hasil Pengamatan</span>
+        <div id="sim1-obs" class="summary-box" style="margin-top:4px;"></div>
+        <p class="step-guide" style="margin-top:8px;">
+          <strong>Penjelasan Sederhana:</strong> Cahaya putih dari senter terdiri atas tujuh warna pelangi (<strong>merah, jingga, kuning, hijau, biru, nila, dan ungu</strong>). Saat cahaya putih masuk ke prisma, setiap warna dibelokkan dengan sudut yang sedikit berbeda sehingga tampak terurai bertahap menjadi pelangi!
+        </p>
+      </div>
+
+      <div class="lab-step-card">
+        <span class="lab-step-badge">5. Kesimpulan</span>
+        <p class="step-guide"><strong>Pertanyaan:</strong> Apa perbedaan cahaya sebelum dan sesudah melewati prisma kaca?</p>
+        <input type="text" id="s1-conclusion-input" class="lab-input-box" placeholder="Tulis kesimpulanmu di sini...">
+        <button class="btn-action btn-green" style="margin-top:10px;" onclick="checkSimConclusion('s1-conclusion-input', 's1-conc-fb', 'Sebelum melewati prisma cahayanya berwarna putih, sedangkan setelah melewati prisma cahaya terurai menjadi tujuh warna pelangi (merah, jingga, kuning, hijau, biru, nila, ungu).')">
+          ✅ Simpan &amp; Cek Kesimpulan
+        </button>
+        <div id="s1-conc-fb"></div>
+      </div>
+    `;
+    runSim1Loop();
+  } else if (num === 2) {
+    container.innerHTML = `
+      ${renderTPBanner(2)}
+      <h3 style="color:#1e3a8a; margin-bottom:10px;">🪞 SIMULASI 2 – MISI PANTULAN CERMIN</h3>
+
+      <div class="lab-step-card">
+        <span class="lab-step-badge">1. Hipotesis (Dugaan Awal)</span>
+        <p class="step-guide">Bagaimana posisi dan kemiringan cermin agar sinar mengarah tepat ke sasaran?</p>
+        <input type="text" id="s2-hyp-input" class="lab-input-box" placeholder="Contoh: Sudut cermin diatur miring sekitar 45° agar sinar memantul ke sasaran...">
+      </div>
+
+      <div class="lab-step-card">
+        <span class="lab-step-badge">2 &amp; 3. Media Pengamatan &amp; Percobaan</span>
+        <p class="step-guide">Pilih mode 1 Cermin atau 2 Cermin (Periskop), geser cermin, dan putar sudutnya hingga mengenai sasaran!</p>
+        <div class="sim-controls">
+          <button class="btn-action btn-amber" onclick="playSfx('tap'); simState.s2Preset='satu'">Mode 1 Cermin</button>
+          <button class="btn-action btn-teal" onclick="playSfx('tap'); simState.s2Preset='periskop'">Mode Periskop (2 Cermin)</button>
+          <label style="font-weight:800;">Geser Cermin:
+            <input type="range" min="220" max="540" value="${simState.s2MirrorX}" oninput="simState.s2MirrorX=Number(this.value)">
+          </label>
+          <label style="font-weight:800;">Putar Sudut:
+            <input type="range" min="10" max="80" value="${simState.s2Angle}" oninput="simState.s2Angle=Number(this.value)">
+          </label>
+          <button class="btn-action btn-outline" onclick="playSfx('tap'); simState.s2MirrorX=380; simState.s2Angle=45;">🔄 Ulangi Percobaan</button>
+        </div>
+        <div class="sim-stage-banner">
+          <span>🪞 Meja Optik Pantulan Cermin</span>
+          <span>Sinar Datang ➔ Cermin ➔ Sinar Pantul</span>
+        </div>
+        <div class="sim-canvas-wrap">
+          <canvas id="simCanvas2" class="sim-canvas" width="780" height="310"></canvas>
+        </div>
+      </div>
+
+      <div class="lab-step-card">
+        <span class="lab-step-badge">4. Hasil Pengamatan</span>
+        <div id="sim2-obs" class="summary-box" style="margin-top:4px;"></div>
+      </div>
+
+      <div class="lab-step-card">
+        <span class="lab-step-badge">5. Kesimpulan</span>
+        <p class="step-guide"><strong>Pertanyaan:</strong> Bagaimana pemantulan cahaya pada cermin dimanfaatkan pada periskop atau cermin kendaraan?</p>
+        <input type="text" id="s2-conclusion-input" class="lab-input-box" placeholder="Tulis kesimpulanmu di sini...">
+        <button class="btn-action btn-green" style="margin-top:10px;" onclick="checkSimConclusion('s2-conclusion-input', 's2-conc-fb', 'Cermin memantulkan cahaya ke arah tertentu sehingga periskop dapat melihat ke atas dan spion kendaraan memperluas pandangan.')">
+          ✅ Simpan &amp; Cek Kesimpulan
+        </button>
+        <div id="s2-conc-fb"></div>
+      </div>
+    `;
+    runSim2Loop();
+  } else if (num === 3) {
+    container.innerHTML = `
+      ${renderTPBanner(3)}
+      <h3 style="color:#0f766e; margin-bottom:10px;">🎸 SIMULASI 3 – STUDIO GETARAN</h3>
+
+      <div class="lab-step-card">
+        <span class="lab-step-badge">1. Hipotesis (Dugaan Awal)</span>
+        <p class="step-guide">Apa yang terjadi pada benda saat menghasilkan bunyi, dan bagaimana bunyi terdengar di ruang hampa?</p>
+        <input type="text" id="s3-hyp-input" class="lab-input-box" placeholder="Tulis dugaanmu tentang getaran dan bunyi...">
+      </div>
+
+      <div class="lab-step-card">
+        <span class="lab-step-badge">2 &amp; 3. Media Pengamatan &amp; Percobaan</span>
+        <p class="step-guide">Klik salah satu sumber bunyi (Gitar, Drum, Lonceng, Garpu Tala, Speaker) untuk melihat getaran, gelombang bunyi, dan mendengarkan suaranya!</p>
+        <div class="sim-controls">
+          <button class="btn-action btn-teal" onclick="triggerSim3Obj('gitar', 330)">🎸 Gitar</button>
+          <button class="btn-action btn-teal" onclick="triggerSim3Obj('drum', 150)">🥁 Drum</button>
+          <button class="btn-action btn-teal" onclick="triggerSim3Obj('lonceng', 660)">🔔 Lonceng</button>
+          <button class="btn-action btn-teal" onclick="triggerSim3Obj('garputala', 440)">🍴 Garpu Tala</button>
+          <button class="btn-action btn-teal" onclick="triggerSim3Obj('speaker', 260)">🔊 Speaker</button>
+          <button class="btn-action btn-outline" onclick="playSfx('tap'); triggerSim3Obj('gitar', 330); simState.s3Amp=60; simState.s3Medium='udara';">🔄 Ulangi Percobaan</button>
+          <div style="width:100%; display:flex; flex-wrap:wrap; gap:14px; margin-top:6px;">
+            <label style="font-weight:800;">Tinggi-Rendah (Frekuensi):
+              <input type="range" min="150" max="800" value="${simState.s3Freq}" oninput="simState.s3Freq=Number(this.value); playShortTone(simState.s3Freq, 0.25, simState.s3Medium==='hampa'?0:simState.s3Amp/250)">
+            </label>
+            <label style="font-weight:800;">Kuat-Lemah (Amplitudo):
+              <input type="range" min="15" max="100" value="${simState.s3Amp}" oninput="simState.s3Amp=Number(this.value); playShortTone(simState.s3Freq, 0.25, simState.s3Medium==='hampa'?0:simState.s3Amp/250)">
+            </label>
+            <label style="font-weight:800;">Medium:
+              <select onchange="playSfx('tap'); simState.s3Medium=this.value">
+                <option value="padat">Zat Padat (Paling Cepat)</option>
+                <option value="cair">Zat Cair</option>
+                <option value="udara" selected>Gas / Udara</option>
+                <option value="hampa">Ruang Hampa (Tidak Merambat)</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="sim-stage-banner">
+          <span>🎵 Studio Getaran &amp; Gelombang Bunyi</span>
+          <span>Getaran ➔ Medium ➔ Bunyi</span>
+        </div>
+        <div class="sim-canvas-wrap">
+          <canvas id="simCanvas3" class="sim-canvas" width="780" height="310"></canvas>
+        </div>
+      </div>
+
+      <div class="lab-step-card">
+        <span class="lab-step-badge">4. Hasil Pengamatan</span>
+        <div id="sim3-obs" class="summary-box" style="margin-top:4px;"></div>
+      </div>
+
+      <div class="lab-step-card">
+        <span class="lab-step-badge">5. Kesimpulan</span>
+        <p class="step-guide"><strong>Pertanyaan:</strong> Bagaimana hubungan getaran dengan bunyi serta perbedaan tinggi-rendah dan kuat-lemah bunyi?</p>
+        <input type="text" id="s3-conclusion-input" class="lab-input-box" placeholder="Tulis kesimpulanmu di sini...">
+        <button class="btn-action btn-green" style="margin-top:10px;" onclick="checkSimConclusion('s3-conclusion-input', 's3-conc-fb', 'Bunyi berasal dari benda yang bergetar dan butuh medium untuk merambat. Frekuensi memengaruhi tinggi-rendah bunyi, sedangkan amplitudo memengaruhi kuat-lemah bunyi.')">
+          ✅ Simpan &amp; Cek Kesimpulan
+        </button>
+        <div id="s3-conc-fb"></div>
+      </div>
+    `;
+    runSim3Loop();
+  } else if (num === 4) {
+    container.innerHTML = `
+      ${renderTPBanner(4)}
+      <h3 style="color:#0f766e; margin-bottom:10px;">🌊 SIMULASI 4 – LABORATORIUM GELOMBANG</h3>
+
+      <div class="lab-step-card">
+        <span class="lab-step-badge">1. Hipotesis (Dugaan Awal)</span>
+        <p class="step-guide">Menurutmu, bagaimana bunyi terdengar ketika frekuensi atau amplitudo diubah, serta mengapa sonar dan USG bisa digunakan?</p>
+        <input type="text" id="s4-hyp-input" class="lab-input-box" placeholder="Tulis dugaanmu tentang gelombang bunyi dan penerapannya...">
+      </div>
+
+      <div class="lab-step-card">
+        <span class="lab-step-badge">2 &amp; 3. Media Pengamatan &amp; Percobaan (Suara Aktif)</span>
+        <p class="step-guide">Tekan tombol <strong>🔊 Putar Suara</strong> untuk mendengarkan gelombang bunyi secara langsung di browser, lalu coba variasi bunyi dan tekan <strong>⏹️ Hentikan Suara</strong> kapan saja!</p>
+
+        <div class="sim-controls" style="background:#f0fdfa; border-color:#5eead4;">
+          <button class="btn-action btn-green" onclick="startSim4Audio()">🔊 Putar Suara</button>
+          <button class="btn-action btn-red" onclick="stopSim4Audio()">⏹️ Hentikan Suara</button>
+          <button class="btn-action btn-outline" onclick="stopSim4Audio(); applySim4Preset('Sedang (440 Hz)', 440, 55, 'udara', 'gelombang');">🔄 Ulangi Percobaan</button>
+          <span id="s4-audio-status" style="font-weight:800; color:#0f766e; margin-left:6px;">⏹️ Suara dihentikan.</span>
+        </div>
+
+        <div class="sim-controls">
+          <strong style="width:100%; color:#1e293b;">Pilih Variasi Bunyi untuk Dibandingkan:</strong>
+          <button class="btn-action btn-teal" onclick="applySim4Preset('Bunyi Rendah / Bass (180 Hz)', 180, 65, 'udara', 'gelombang')">🔉 Bunyi Rendah (180 Hz)</button>
+          <button class="btn-action btn-teal" onclick="applySim4Preset('Bunyi Sedang (440 Hz)', 440, 55, 'udara', 'gelombang')">🔊 Bunyi Sedang (440 Hz)</button>
+          <button class="btn-action btn-teal" onclick="applySim4Preset('Bunyi Tinggi / Melengking (880 Hz)', 880, 55, 'udara', 'gelombang')">🔔 Bunyi Tinggi (880 Hz)</button>
+          <button class="btn-action btn-purple" onclick="applySim4Preset('Gelombang Sonar / Ultrasonik (1200 Hz)', 1200, 70, 'cair', 'sonar')">🚢 Variasi Sonar / USG</button>
+        </div>
+
+        <div class="sim-controls">
+          <label style="font-weight:800;">Frekuensi (Hz):
+            <input type="range" min="150" max="1200" value="${simState.s4Freq}" oninput="simState.s4Freq=Number(this.value); simState.s4PresetName='Kustom ('+simState.s4Freq+' Hz)'; if(simState.s4SoundPlaying) startSim4Audio();">
+          </label>
+          <label style="font-weight:800;">Amplitudo (Kuat Bunyi):
+            <input type="range" min="15" max="85" value="${simState.s4Amp}" oninput="simState.s4Amp=Number(this.value); if(simState.s4SoundPlaying) startSim4Audio();">
+          </label>
+          <label style="font-weight:800;">Medium:
+            <select onchange="playSfx('tap'); simState.s4Medium=this.value; if(simState.s4SoundPlaying) startSim4Audio();">
+              <option value="padat">Zat Padat (Telepon Benang)</option>
+              <option value="cair">Zat Cair (Sonar Laut)</option>
+              <option value="udara" selected>Gas (Udara)</option>
+              <option value="hampa">Ruang Hampa</option>
+            </select>
+          </label>
+          <button class="btn-action btn-amber" onclick="playSfx('tap'); simState.s4App='telepon'; simState.s4Medium='padat';">☎️ Mode Telepon Benang</button>
+          <button class="btn-action btn-purple" onclick="playSfx('tap'); simState.s4App='usg'; simState.s4Freq=1100;">🩺 Mode USG</button>
+        </div>
+
+        <div class="sim-stage-banner">
+          <span>🌊 Laboratorium Gelombang Bunyi &amp; Sumber Getar</span>
+          <span id="s4-freq-badge">${simState.s4PresetName}</span>
+        </div>
+        <div class="sim-canvas-wrap">
+          <canvas id="simCanvas4" class="sim-canvas" width="780" height="310"></canvas>
+        </div>
+      </div>
+
+      <div class="lab-step-card">
+        <span class="lab-step-badge">4. Hasil Pengamatan</span>
+        <div id="sim4-obs" class="summary-box" style="margin-top:4px;"></div>
+        <p class="step-guide" style="margin-top:8px;">
+          <strong>Hubungan Getaran dan Bunyi:</strong> Sumber bunyi yang bergetar menciptakan gelombang bunyi. Semakin cepat getaran (frekuensi makin besar), bunyi terdengar semakin tinggi; semakin besar getaran (amplitudo makin besar), bunyi terdengar semakin kuat.
+        </p>
+      </div>
+
+      <div class="lab-step-card">
+        <span class="lab-step-badge">5. Kesimpulan</span>
+        <p class="step-guide"><strong>Pertanyaan:</strong> Bagaimana penerapan gelombang bunyi pada telepon benang, sonar, atau USG dalam kehidupan sehari-hari?</p>
+        <input type="text" id="s4-conclusion-input" class="lab-input-box" placeholder="Tulis kesimpulanmu di sini...">
+        <button class="btn-action btn-green" style="margin-top:10px;" onclick="checkSimConclusion('s4-conclusion-input', 's4-conc-fb', 'Telepon benang menyalurkan getaran lewat zat padat, sonar memakai pantulan bunyi di air untuk mengukur kedalaman, dan USG memakai gelombang ultrasonik untuk pencitraan medis.')">
+          ✅ Simpan &amp; Cek Kesimpulan
+        </button>
+        <div id="s4-conc-fb"></div>
+      </div>
+    `;
+    runSim4Loop();
+  }
+}
+
+function checkSimConclusion(inputId, fbId, modelAnswer) {
+  const val = (document.getElementById(inputId)?.value || "").trim();
+  const fb = document.getElementById(fbId);
+  if (!val) {
+    playSfx("wrong");
+    fb.innerHTML = `<div class="feedback-banner feedback-err">Coba lagi, ya! Tuliskan dulu kesimpulanmu pada kolom di atas.</div>`;
+    return;
+  }
+  playSfx("correct");
+  fb.innerHTML = `<div class="feedback-banner feedback-ok">Hebat, kesimpulanmu sudah tersimpan! 🌟<br><span style="font-weight:600;">Catatan kunci sains: ${modelAnswer}</span></div>`;
+}
+
+function setSim1Mode(mode) {
+  playSfx("tap");
+  simState.s1Mode = mode;
+  if (mode === "urai" && simState.s1TorchOn) {
+    simState.s1DispersionProgress = 0;
+  }
+}
+
+function toggleSim1Torch(on) {
+  playSfx("tap");
+  simState.s1TorchOn = on;
+  if (on && simState.s1Mode === "urai") {
+    simState.s1DispersionProgress = 0;
+  }
+  const lbl = document.getElementById("s1-status-label");
+  if (lbl) lbl.textContent = "Status Senter: " + (on ? "MENYALA" : "MATI");
+}
+
+function resetSim1Experiment() {
+  playSfx("tap");
+  simState.s1TorchOn = false;
+  simState.s1DispersionProgress = 0;
+  simState.s1Pos = 50;
+  const lbl = document.getElementById("s1-status-label");
+  if (lbl) lbl.textContent = "Status Senter: MATI (Tekan Nyalakan Senter)";
+}
+
+function runSim1Loop() {
+  const canvas = document.getElementById("simCanvas1");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const obsEl = document.getElementById("sim1-obs");
+
+  const rainbowColors = [
+    { name: "Merah", hex: "#ef4444" },
+    { name: "Jingga", hex: "#f97316" },
+    { name: "Kuning", hex: "#eab308" },
+    { name: "Hijau", hex: "#22c55e" },
+    { name: "Biru", hex: "#3b82f6" },
+    { name: "Nila", hex: "#4f46e5" },
+    { name: "Ungu", hex: "#a855f7" }
+  ];
+
+  function draw() {
+    ctx.clearRect(0, 0, 780, 310);
+
+    ctx.fillStyle = "#475569";
+    ctx.fillRect(28, 128, 72, 54);
+    ctx.fillStyle = simState.s1TorchOn ? "#ffffff" : "#94a3b8";
+    ctx.fillRect(100, 120, 18, 70);
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = "bold 12px Nunito";
+    ctx.fillText("SENTER", 42, 200);
+
+    const pos = simState.s1Pos;
+    const mode = simState.s1Mode;
+
+    if (mode === "urai") {
+      ctx.fillStyle = "rgba(186, 230, 253, 0.35)";
+      ctx.strokeStyle = "#7dd3fc";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(360, 62);
+      ctx.lineTo(275, 240);
+      ctx.lineTo(445, 240);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#bae6fd";
+      ctx.font = "bold 13px Nunito";
+      ctx.fillText("PRISMA KACA", 322, 264);
+
+      if (!simState.s1TorchOn) {
+        simState.s1DispersionProgress = 0;
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "bold 16px Nunito";
+        ctx.fillText("Tekan tombol '🔦 Nyalakan Senter' untuk melihat cahaya putih terurai menjadi 7 warna pelangi!", 150, 40);
+        if (obsEl) obsEl.innerHTML = "<strong>Hasil Pengamatan:</strong> Senter masih mati. Tekan tombol <strong>Nyalakan Senter</strong> untuk mengamati cahaya putih sebelum dan sesudah melewati prisma.";
+      } else {
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.moveTo(118, 155);
+        ctx.lineTo(318, 155);
+        ctx.stroke();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 12px Nunito";
+        ctx.fillText("Cahaya Putih", 165, 136);
+
+        if (simState.s1DispersionProgress < 1) {
+          simState.s1DispersionProgress = Math.min(1, simState.s1DispersionProgress + 0.012);
+        }
+        const p = simState.s1DispersionProgress;
+        const spreadOffset = (pos - 50) * 0.45;
+
+        rainbowColors.forEach((col, i) => {
+          const midIdx = 3;
+          const targetY = 155 + (i - midIdx) * (24 + spreadOffset * 0.3);
+          const curY = 155 + (targetY - 155) * p;
+          const endX = 402 + (730 - 402) * p;
+
+          ctx.strokeStyle = col.hex;
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.moveTo(402, 152 + (i - midIdx) * 2.5);
+          ctx.lineTo(endX, curY);
+          ctx.stroke();
+
+          if (p > 0.65) {
+            ctx.fillStyle = col.hex;
+            ctx.font = "bold 12px Nunito";
+            ctx.fillText(col.name, 655, curY - 5);
+          }
+        });
+
+        if (obsEl) {
+          obsEl.innerHTML = `<strong>Hasil Pengamatan:</strong> Cahaya <strong>putih</strong> dari senter masuk ke prisma, lalu secara bertahap terurai menjadi <strong>7 warna pelangi</strong>: <em>Merah, Jingga, Kuning, Hijau, Biru, Nila, dan Ungu</em>!`;
+        }
+      }
+    } else if (mode === "lurus") {
+      const holeY = 75 + (pos / 100) * 160;
+      ctx.fillStyle = "#64748b";
+      ctx.fillRect(280, 45, 14, holeY - 60);
+      ctx.fillRect(280, holeY + 15, 14, 250 - holeY);
+
+      if (simState.s1TorchOn) {
+        ctx.strokeStyle = "#fef08a";
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(118, 155);
+        if (Math.abs(holeY - 155) < 16) {
+          ctx.lineTo(710, 155);
+          ctx.stroke();
+          if (obsEl) obsEl.innerHTML = "<strong>Hasil Pengamatan:</strong> Celah sejajar! Cahaya <strong>merambat lurus</strong> menembus celah hingga ke layar.";
+        } else {
+          ctx.lineTo(280, 155);
+          ctx.stroke();
+          if (obsEl) obsEl.innerHTML = "<strong>Hasil Pengamatan:</strong> Celah tergeser! Cahaya tidak bisa berbelok sendiri dan terhalang penghalang.";
+        }
+      } else if (obsEl) {
+        obsEl.innerHTML = "<strong>Hasil Pengamatan:</strong> Nyalakan senter untuk mengamati cahaya merambat lurus.";
+      }
+    } else if (mode === "pantul") {
+      const angle = (pos - 50) * 0.6;
+      ctx.save();
+      ctx.translate(440, 155);
+      ctx.rotate((angle * Math.PI) / 180);
+      ctx.fillStyle = "#38bdf8";
+      ctx.fillRect(-8, -70, 16, 140);
+      ctx.restore();
+
+      if (simState.s1TorchOn) {
+        ctx.strokeStyle = "#fde047";
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(118, 155);
+        ctx.lineTo(440, 155);
+        const rad = (angle * 2 * Math.PI) / 180;
+        ctx.lineTo(440 - Math.cos(rad) * 260, 155 - Math.sin(rad) * 260);
+        ctx.stroke();
+        if (obsEl) obsEl.innerHTML = "<strong>Hasil Pengamatan:</strong> Sinar datang mengenai cermin dan <strong>dipantulkan</strong> ke arah sesuai sudut cermin.";
+      } else if (obsEl) {
+        obsEl.innerHTML = "<strong>Hasil Pengamatan:</strong> Nyalakan senter untuk mengamati pantulan cahaya pada cermin.";
+      }
+    } else if (mode === "bias") {
+      ctx.fillStyle = "rgba(56, 189, 248, 0.35)";
+      ctx.fillRect(340, 45, 260, 220);
+      ctx.strokeStyle = "#38bdf8";
+      ctx.strokeRect(340, 45, 260, 220);
+
+      if (simState.s1TorchOn) {
+        const bendY = 155 + (pos - 50) * 1.1;
+        ctx.strokeStyle = "#fde047";
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(118, 115);
+        ctx.lineTo(340, 155);
+        ctx.lineTo(600, bendY);
+        ctx.stroke();
+        if (obsEl) obsEl.innerHTML = "<strong>Hasil Pengamatan:</strong> Saat berpindah dari udara ke air, arah cahaya <strong>dibiaskan</strong> (dibelokkan).";
+      } else if (obsEl) {
+        obsEl.innerHTML = "<strong>Hasil Pengamatan:</strong> Nyalakan senter untuk mengamati pembiasan cahaya di dalam air.";
+      }
+    } else if (mode === "bening") {
+      const isGlass = pos < 55;
+      ctx.fillStyle = isGlass ? "rgba(186, 230, 253, 0.45)" : "#78350f";
+      ctx.fillRect(360, 55, 30, 200);
+      if (simState.s1TorchOn) {
+        ctx.strokeStyle = "#fde047";
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(118, 155);
+        ctx.lineTo(isGlass ? 700 : 360, 155);
+        ctx.stroke();
+        if (obsEl) obsEl.innerHTML = isGlass
+          ? "<strong>Hasil Pengamatan:</strong> Cahaya <strong>menembus benda bening</strong> (kaca bening)."
+          : "<strong>Hasil Pengamatan:</strong> Cahaya terhalang benda tidak tembus cahaya (kayu) sehingga membentuk bayangan.";
+      } else if (obsEl) {
+        obsEl.innerHTML = "<strong>Hasil Pengamatan:</strong> Nyalakan senter untuk menguji benda bening dan benda gelap.";
+      }
+    }
+
+    simAnimId = requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+function runSim2Loop() {
+  const canvas = document.getElementById("simCanvas2");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const obsEl = document.getElementById("sim2-obs");
+
+  function draw() {
+    ctx.clearRect(0, 0, 780, 310);
+    ctx.fillStyle = "#ef4444";
+    ctx.fillRect(30, 215, 60, 30);
+
+    if (simState.s2Preset === "satu") {
+      const targetX = 380, targetY = 48;
+      ctx.fillStyle = "#facc15";
+      ctx.beginPath(); ctx.arc(targetX, targetY, 20, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#ffffff"; ctx.font = "bold 12px Nunito"; ctx.fillText("🎯 SASARAN", targetX - 34, targetY - 26);
+
+      const mx = simState.s2MirrorX;
+      const my = 230;
+      const ang = simState.s2Angle;
+
+      ctx.save();
+      ctx.translate(mx, my);
+      ctx.rotate((-ang * Math.PI) / 180);
+      ctx.fillStyle = "#38bdf8";
+      ctx.fillRect(-45, -6, 90, 12);
+      ctx.restore();
+
+      const reflectAngle = (ang * 2 * Math.PI) / 180;
+      const endX = mx - Math.cos(reflectAngle) * 320;
+      const endY = my - Math.sin(reflectAngle) * 320;
+
+      ctx.strokeStyle = "#f43f5e";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(90, 230);
+      ctx.lineTo(mx, my);
+      ctx.lineTo(endX, endY);
+      ctx.stroke();
+
+      const hit = Math.abs(mx - 380) < 28 && Math.abs(ang - 45) <= 4;
+      if (obsEl) {
+        obsEl.innerHTML = hit
+          ? "🎉 <strong>Hasil Pengamatan:</strong> Sinar pantul tepat mengenai sasaran! Cermin mengarahkan cahaya sesuai sudut pantulannya."
+          : `<strong>Hasil Pengamatan:</strong> Posisi cermin X=${mx}, Sudut=${ang}°. Atur posisi sekitar 380 dan sudut 45° agar sinar pantul mengenai sasaran.`;
+      }
+    } else {
+      ctx.strokeStyle = "#64748b";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(180, 45, 320, 220);
+      const ang = simState.s2Angle;
+      ctx.save(); ctx.translate(220, 85); ctx.rotate((ang * Math.PI) / 180);
+      ctx.fillStyle = "#38bdf8"; ctx.fillRect(-35, -5, 70, 10); ctx.restore();
+
+      ctx.save(); ctx.translate(220, 225); ctx.rotate((ang * Math.PI) / 180);
+      ctx.fillStyle = "#38bdf8"; ctx.fillRect(-35, -5, 70, 10); ctx.restore();
+
+      ctx.fillStyle = "#facc15";
+      ctx.beginPath(); ctx.arc(460, 225, 18, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.font = "bold 12px Nunito"; ctx.fillText("👁️ MATA", 435, 258);
+
+      ctx.strokeStyle = "#22c55e";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(60, 85);
+      ctx.lineTo(220, 85);
+      if (Math.abs(ang - 45) <= 5) {
+        ctx.lineTo(220, 225);
+        ctx.lineTo(460, 225);
+        ctx.stroke();
+        if (obsEl) obsEl.innerHTML = "🎉 <strong>Hasil Pengamatan:</strong> Kedua cermin miring 45° memantulkan cahaya dari atas menuju mata pengamat di periskop!";
+      } else {
+        ctx.lineTo(220 + (ang - 45) * 4, 225);
+        ctx.stroke();
+        if (obsEl) obsEl.innerHTML = `<strong>Hasil Pengamatan:</strong> Sudut cermin saat ini ${ang}°. Arahkan ke <strong>45°</strong> agar cahaya memantul lurus di dalam periskop.`;
+      }
+    }
+
+    simAnimId = requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+function triggerSim3Obj(obj, defaultFreq) {
+  simState.s3Obj = obj;
+  simState.s3Freq = defaultFreq;
+  const gain = simState.s3Medium === "hampa" ? 0 : simState.s3Amp / 250;
+  playShortTone(defaultFreq, 0.4, gain);
+}
+
+function runSim3Loop() {
+  const canvas = document.getElementById("simCanvas3");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const obsEl = document.getElementById("sim3-obs");
+  let phase = 0;
+
+  function draw() {
+    ctx.clearRect(0, 0, 780, 310);
+    phase += simState.s3Freq / 1800;
+
+    const isVacuum = simState.s3Medium === "hampa";
+    const vibOffset = Math.sin(phase * 12) * (simState.s3Amp / 8);
+
+    ctx.fillStyle = "#f59e0b";
+    ctx.beginPath();
+    ctx.arc(130 + vibOffset, 155, 48, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#1e293b";
+    ctx.font = "bold 15px Fredoka";
+    ctx.textAlign = "center";
+    ctx.fillText(simState.s3Obj.toUpperCase(), 130 + vibOffset, 160);
+
+    if (isVacuum) {
+      ctx.fillStyle = "#f87171";
+      ctx.font = "bold 17px Nunito";
+      ctx.fillText("🚫 Ruang Hampa: Bunyi tidak dapat merambat tanpa medium!", 470, 160);
+    } else {
+      const speedMult = simState.s3Medium === "padat" ? 1.6 : simState.s3Medium === "cair" ? 1.2 : 0.8;
+      ctx.strokeStyle = "#2dd4bf";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      for (let x = 210; x < 740; x++) {
+        const y = 155 + Math.sin((x - 210) * (simState.s3Freq / 9000) - phase * speedMult * 4) * (simState.s3Amp * 0.75);
+        if (x === 210) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+
+    if (obsEl) {
+      const pitchLabel = simState.s3Freq > 500 ? "Tinggi" : simState.s3Freq < 280 ? "Rendah" : "Sedang";
+      const loudLabel = simState.s3Amp > 65 ? "Kuat / Keras" : simState.s3Amp < 35 ? "Lemah / Pelan" : "Sedang";
+      obsEl.innerHTML = `<strong>Hasil Pengamatan:</strong> Sumber bunyi <strong>${simState.s3Obj.toUpperCase()}</strong> bergetar menghasilkan bunyi <strong>${pitchLabel}</strong> (${simState.s3Freq} Hz), kekuatan <strong>${loudLabel}</strong>, melalui medium <strong>${simState.s3Medium.toUpperCase()}</strong>.`;
+    }
+
+    simAnimId = requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+function runSim4Loop() {
+  const canvas = document.getElementById("simCanvas4");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const obsEl = document.getElementById("sim4-obs");
+  const badgeEl = document.getElementById("s4-freq-badge");
+  let t = 0;
+
+  function draw() {
+    ctx.clearRect(0, 0, 780, 310);
+    t += simState.s4SoundPlaying ? 0.14 : 0.04;
+
+    if (badgeEl) badgeEl.textContent = simState.s4PresetName;
+
+    const isVacuum = simState.s4Medium === "hampa";
+    const vib = (!isVacuum && simState.s4SoundPlaying) ? Math.sin(t * 9) * (simState.s4Amp * 0.18) : 0;
+
+    ctx.fillStyle = simState.s4SoundPlaying ? "#10b981" : "#f59e0b";
+    ctx.beginPath();
+    ctx.arc(80 + vib, 155, 36, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "bold 12px Nunito";
+    ctx.textAlign = "center";
+    ctx.fillText(simState.s4SoundPlaying ? "🔊 GETAR" : "SUMBER", 80 + vib, 159);
+
+    if (isVacuum) {
+      ctx.fillStyle = "#fda4af";
+      ctx.font = "bold 17px Nunito";
+      ctx.fillText("🚫 Ruang Hampa: Tidak ada medium, sehingga bunyi tidak terdengar & tidak merambat!", 445, 160);
+    } else {
+      const freqFactor = Math.max(1.5, simState.s4Freq / 140);
+      ctx.strokeStyle = simState.s4App === "usg" ? "#c084fc" : simState.s4App === "sonar" ? "#38bdf8" : "#34d399";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      for (let x = 135; x < 740; x++) {
+        const y = 155 + Math.sin((x - 135) * 0.022 * freqFactor - t) * simState.s4Amp;
+        if (x === 135) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+
+    let desc = "";
+    if (simState.s4App === "sonar") {
+      desc = "🚢 <strong>Hasil Pengamatan (Sonar):</strong> Gelombang bunyi merambat di air dan memantul dari dasar laut untuk mengukur kedalaman laut.";
+    } else if (simState.s4App === "usg") {
+      desc = "🩺 <strong>Hasil Pengamatan (USG):</strong> Gelombang ultrasonik berfrekuensi tinggi memantul pada jaringan tubuh untuk menampilkan gambar.";
+    } else if (simState.s4App === "telepon") {
+      desc = "☎️ <strong>Hasil Pengamatan (Telepon Benang):</strong> Getaran suara merambat melalui benang tegang (zat padat) ke penerima.";
+    } else {
+      desc = `🌊 <strong>Hasil Pengamatan:</strong> Variasi <strong>${simState.s4PresetName}</strong> • Frekuensi: <strong>${simState.s4Freq} Hz</strong> • Amplitudo: <strong>${simState.s4Amp}</strong> • Medium: <strong>${simState.s4Medium.toUpperCase()}</strong>.`;
+    }
+    if (obsEl) obsEl.innerHTML = desc;
+
+    simAnimId = requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+/* =========================================================================
+   6. TANTANGAN SERU – 4 PERMAINAN EDUKATIF (KOLOM A & KOLOM B JELAS)
+   ========================================================================= */
+const GAMES_DATA = {
+  1: {
+    tp: 1,
+    title: "PERMAINAN 1 – PEMBURU RAHASIA CAHAYA",
+    goal: "Mengidentifikasi dan mengelompokkan sifat-sifat cahaya.",
+    guide: "Baca petunjuk singkat tiap soal, lalu pilih jawaban atau pasangkan Kolom A dengan Kolom B!",
+    questions: [
+      {
+        type: "mcq",
+        prompt: "🖼️ Sinar matahari masuk lurus melalui celah genting ke lantai rumah. Sifat cahaya apakah itu?",
+        visual: `<div style="background:#fef3c7; padding:12px; border-radius:12px; margin:8px 0; text-align:center; font-weight:800; color:#92400e;">☀️ Sinar Matahari ➔ 🏠 Celah Genting ➔ 📏 Berkas Lurus</div>`,
+        options: ["Cahaya merambat lurus", "Cahaya dapat dibiaskan", "Cahaya dapat diuraikan", "Cahaya tidak bergerak"],
+        answer: 0,
+        explain: "Cahaya merambat lurus sehingga membentuk berkas lurus melewati celah."
+      },
+      {
+        type: "group",
+        prompt: "🗂️ Manakah kelompok benda yang TERMASUK BENDA BENING (dapat ditembus cahaya)?",
+        options: [
+          "Kaca jendela, gelas bening, dan air jernih",
+          "Papan kayu, dinding batu, dan buku tebal",
+          "Karton hitam, lemari besi, dan batu bata",
+          "Cermin rias, seng atap, dan pintu kayu"
+        ],
+        answer: 0,
+        explain: "Kaca jendela, gelas bening, dan air jernih adalah benda bening yang meneruskan cahaya."
+      },
+      {
+        type: "match",
+        prompt: "🔗 Pasangkan setiap peristiwa di Kolom A dengan sifat cahaya yang tepat di Kolom B!",
+        pairs: [
+          { left: "Pensil tampak bengkok di air", right: "Cahaya dapat dibiaskan" },
+          { left: "Pelangi setelah hujan", right: "Cahaya dapat diuraikan" },
+          { left: "Bayangan di cermin", right: "Cahaya dapat dipantulkan" }
+        ],
+        explain: "Pensil di air adalah pembiasan, pelangi adalah penguraian cahaya, dan cermin adalah pemantulan cahaya."
+      },
+      {
+        type: "mcq",
+        prompt: "🔍 Cahaya senter terhalang tas sekolah sehingga muncul bayangan di belakangnya. Mengapa begitu?",
+        options: [
+          "Tas sekolah menghalangi cahaya (benda tidak tembus cahaya)",
+          "Tas sekolah termasuk benda bening",
+          "Cahaya berbelok menembus tas",
+          "Senter mati saat mengenai tas"
+        ],
+        answer: 0,
+        explain: "Benda tidak tembus cahaya menghalangi cahaya sehingga terbentuk bayangan."
+      },
+      {
+        type: "mcq",
+        prompt: "🌈 Cahaya putih melewati prisma kaca lalu terurai menjadi warna merah, jingga, kuning, hijau, biru, nila, dan ungu. Artinya...",
+        options: [
+          "Cahaya putih dapat diuraikan menjadi berbagai warna",
+          "Prisma membuat cahaya menjadi gelap",
+          "Cahaya tidak bisa melewati prisma",
+          "Cahaya hanya berwarna biru"
+        ],
+        answer: 0,
+        explain: "Cahaya putih terdiri atas berbagai warna yang dapat diuraikan oleh prisma."
+      }
+    ]
+  },
+  2: {
+    tp: 2,
+    title: "PERMAINAN 2 – PECAHKAN TEKA-TEKI CAHAYA",
+    goal: "Menerapkan sifat cahaya pada alat kehidupan sehari-hari.",
+    guide: "Baca teka-teki lalu pilih atau pasangkan jawaban yang tepat!",
+    questions: [
+      {
+        type: "mcq",
+        prompt: "🏍️ Cermin apakah yang digunakan pada kaca spion kendaraan agar pandangan ke belakang lebih luas?",
+        options: ["Cermin cembung", "Cermin cekung", "Kaca jendela bening", "Prisma kaca"],
+        answer: 0,
+        explain: "Cermin cembung memperluas jangkauan pandangan ke belakang pada kendaraan."
+      },
+      {
+        type: "match",
+        prompt: "🔗 Pasangkan alat di Kolom A dengan sifat/penerapan cahaya di Kolom B!",
+        pairs: [
+          { left: "Periskop kapal selam", right: "Pemantulan cahaya pada cermin" },
+          { left: "Lup / kaca pembesar", right: "Pembiasan cahaya pada lensa" },
+          { left: "Kaca jendela rumah", right: "Cahaya menembus benda bening" }
+        ],
+        explain: "Periskop memakai pemantulan cermin, lup memakai pembiasan lensa, dan jendela memakai benda bening."
+      },
+      {
+        type: "mcq",
+        prompt: "🔭 Pada periskop sederhana, cermin dipasang miring agar cahaya dari atas dapat...",
+        options: [
+          "Dipantulkan menuju mata pengamat",
+          "Diserap seluruhnya oleh kardus",
+          "Diubah menjadi bunyi",
+          "Dihentikan di tengah jalan"
+        ],
+        answer: 0,
+        explain: "Cermin pada periskop memantulkan cahaya dari luar ke mata pengamat."
+      },
+      {
+        type: "mcq",
+        prompt: "🔍 Kakek memakai lup untuk membaca tulisan kecil karena lup...",
+        options: [
+          "Membiaskan cahaya sehingga tulisan tampak lebih besar",
+          "Memantulkan cahaya menjauhi tulisan",
+          "Menghalangi cahaya masuk ke mata",
+          "Mengubah tulisan menjadi gelap"
+        ],
+        answer: 0,
+        explain: "Lup membiaskan cahaya sehingga benda atau tulisan kecil terlihat lebih besar."
+      },
+      {
+        type: "mcq",
+        prompt: "🪟 Mengapa kaca jendela dan akuarium dibuat dari bahan bening?",
+        options: [
+          "Agar cahaya dapat menembus masuk sehingga terlihat jelas",
+          "Agar bunyi tidak bisa merambat",
+          "Agar menghasilkan pelangi setiap saat",
+          "Agar menjadi ruang hampa"
+        ],
+        answer: 0,
+        explain: "Benda bening meneruskan cahaya sehingga kita bisa melihat menembusnya."
+      }
+    ]
+  },
+  3: {
+    tp: 3,
+    title: "PERMAINAN 3 – DETEKTIF PENCARI BUNYI",
+    goal: "Mengenali hubungan getaran dengan bunyi serta sifat-sifat bunyi.",
+    guide: "Perhatikan petunjuk singkat lalu jawab atau pasangkan Kolom A dengan Kolom B!",
+    questions: [
+      {
+        type: "match",
+        prompt: "🔗 Pasangkan sumber bunyi di Kolom A dengan benda yang bergetar di Kolom B!",
+        pairs: [
+          { left: "Gitar", right: "Senar gitar bergetar" },
+          { left: "Drum", right: "Kulit / membran drum bergetar" },
+          { left: "Garpu tala", right: "Kaki garpu tala bergetar" }
+        ],
+        explain: "Bunyi berasal dari benda yang bergetar: senar pada gitar, kulit pada drum, dan kaki pada garpu tala."
+      },
+      {
+        type: "mcq",
+        prompt: "🥁 Drum dipukul pelan lalu dipukul keras. Perbedaan yang terjadi adalah...",
+        options: [
+          "Pukulan keras menghasilkan bunyi lebih kuat (amplitudo besar)",
+          "Pukulan keras membuat bunyi menghilang",
+          "Pukulan pelan selalu lebih keras",
+          "Drum tidak bergetar saat dipukul"
+        ],
+        answer: 0,
+        explain: "Getaran yang lebih kuat/besar (amplitudo besar) menghasilkan bunyi yang lebih kuat."
+      },
+      {
+        type: "mcq",
+        prompt: "🎵 Senar bergetar sangat cepat (frekuensi tinggi) dibandingkan getaran lambat (frekuensi rendah) akan menghasilkan...",
+        options: ["Bunyi yang lebih tinggi", "Bunyi yang lebih rendah", "Tanpa bunyi", "Cahaya pelangi"],
+        answer: 0,
+        explain: "Frekuensi tinggi berhubungan dengan bunyi yang tinggi, sedangkan frekuensi rendah dengan bunyi rendah."
+      },
+      {
+        type: "mcq",
+        prompt: "🚀 Mengapa bunyi tidak dapat merambat di ruang hampa?",
+        options: [
+          "Karena di ruang hampa tidak ada medium untuk merambatkan bunyi",
+          "Karena bunyi berubah menjadi cahaya",
+          "Karena ruang hampa menyerap semua warna",
+          "Karena bunyi hanya merambat di kaca"
+        ],
+        answer: 0,
+        explain: "Bunyi memerlukan medium (padat, cair, gas) dan tidak dapat merambat di ruang hampa."
+      },
+      {
+        type: "mcq",
+        prompt: "🛋️ Mengapa busa dan karpet dipakai untuk mengurangi pantulan bunyi di ruangan?",
+        options: [
+          "Karena benda lunak seperti busa dan karpet menyerap bunyi",
+          "Karena karpet memantulkan bunyi lebih keras",
+          "Karena busa membuat udara menjadi hampa",
+          "Karena karpet menghasilkan getaran tinggi"
+        ],
+        answer: 0,
+        explain: "Bunyi dapat dipantulkan oleh permukaan keras dan diserap oleh benda lunak seperti busa dan karpet."
+      }
+    ]
+  },
+  4: {
+    tp: 4,
+    title: "PERMAINAN 4 – PENJELAJAH GELOMBANG BUNYI",
+    goal: "Menerapkan konsep gelombang bunyi dalam kehidupan sehari-hari.",
+    guide: "Baca soal singkat lalu jawab atau pasangkan Kolom A dengan Kolom B!",
+    questions: [
+      {
+        type: "mcq",
+        prompt: "☎️ Agar suara terdengar jelas saat bermain telepon benang, benang harus...",
+        options: [
+          "Ditarik tegang agar getaran merambat melalui zat padat",
+          "Dibiarkan kendur menyentuh lantai",
+          "Diputus di tengah jalan",
+          "Diganti udara kosong"
+        ],
+        answer: 0,
+        explain: "Benang yang tegang membantu menyalurkan getaran bunyi melalui medium zat padat."
+      },
+      {
+        type: "mcq",
+        prompt: "🚢 Kapal laut menggunakan sonar untuk mengukur kedalaman laut dengan memanfaatkan...",
+        options: [
+          "Pantulan gelombang bunyi di dalam air",
+          "Cermin cembung di atas kapal",
+          "Lensa pembesar di dasar laut",
+          "Penguraian cahaya pelangi"
+        ],
+        answer: 0,
+        explain: "Sonar memancarkan gelombang bunyi dan memanfaatkan pantulannya untuk mengetahui kedalaman laut."
+      },
+      {
+        type: "mcq",
+        prompt: "🩺 Alat USG di rumah sakit memanfaatkan gelombang bunyi ultrasonik untuk...",
+        options: [
+          "Menghasilkan gambar dari pantulan gelombang bunyi di tubuh",
+          "Memantulkan sinar matahari",
+          "Membunyikan lonceng keras",
+          "Membuat kaca menjadi bening"
+        ],
+        answer: 0,
+        explain: "USG memanfaatkan gelombang ultrasonik yang dipantulkan jaringan tubuh untuk membentuk gambar."
+      },
+      {
+        type: "match",
+        prompt: "🔗 Pasangkan penerapan bunyi di Kolom A dengan konsep yang sesuai di Kolom B!",
+        pairs: [
+          { left: "Sonar kapal laut", right: "Pantulan bunyi ukur kedalaman" },
+          { left: "Telepon benang", right: "Perambatan bunyi lewat zat padat" },
+          { left: "Alat USG medis", right: "Gelombang bunyi ultrasonik" }
+        ],
+        explain: "Sonar memakai pantulan bunyi, telepon benang memakai zat padat, dan USG memakai gelombang ultrasonik."
+      },
+      {
+        type: "mcq",
+        prompt: "🎬 Ruang studio rekaman diberi peredam suara agar suara tidak bergema. Hal ini memanfaatkan sifat...",
+        options: [
+          "Penyerapan dan pengaturan pantulan bunyi",
+          "Pembiasan cahaya oleh prisma",
+          "Cahaya merambat lurus",
+          "Ruang hampa tanpa udara"
+        ],
+        answer: 0,
+        explain: "Bahan peredam menyerap bunyi sehingga pantulan yang mengganggu berkurang."
+      }
+    ]
+  }
+};
+
+let activeGame = null;
+
+function renderGameHub() {
+  const html = `
+    <p style="margin-bottom:16px; color:#475569; font-weight:600;">Pilih salah satu dari 4 permainan edukatif di bawah ini!</p>
+    <div class="grid-2">
+      ${[1, 2, 3, 4].map(id => {
+        const g = GAMES_DATA[id];
+        const prevScore = appState.gameScores[id - 1];
+        return `
+          <div class="materi-subcard" style="border-left:6px solid ${id <= 2 ? '#f59e0b' : '#0d9488'};">
+            <span class="badge-kurikulum">${TP_DATA[g.tp].code}</span>
+            <h4 style="margin:6px 0;">${g.title}</h4>
+            <p style="font-size:0.9rem; color:#475569; margin-bottom:6px;"><strong>Tujuan:</strong> ${g.goal}</p>
+            <p style="font-size:0.86rem; color:#64748b; margin-bottom:12px;"><strong>Petunjuk:</strong> ${g.guide}</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <span style="font-weight:800; color:#1e3a8a;">Skor Terbaik: ${prevScore !== null ? prevScore + '/100' : 'Belum dimainkan'}</span>
+              <button class="btn-action ${id <= 2 ? 'btn-amber' : 'btn-teal'}" onclick="startGame(${id})">▶️ Mulai Main</button>
+            </div>
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
+  document.getElementById("game-container").innerHTML = html;
+}
+
+function startGame(gameId) {
+  playSfx("open");
+  activeGame = {
+    id: gameId,
+    index: 0,
+    score: 0,
+    answered: false,
+    matchSelectedLeft: null,
+    matchedCount: 0
+  };
+  renderGameQuestion();
+}
+
+function renderGameQuestion() {
+  const g = GAMES_DATA[activeGame.id];
+  const container = document.getElementById("game-container");
+
+  if (activeGame.index >= g.questions.length) {
+    playSfx("complete");
+    const finalScore = activeGame.score;
+    const oldScore = appState.gameScores[activeGame.id - 1];
+    if (oldScore === null || finalScore > oldScore) {
+      appState.gameScores[activeGame.id - 1] = finalScore;
+      saveState();
+    }
+    container.innerHTML = `
+      ${renderTPBanner(g.tp)}
+      <div style="text-align:center; padding:24px; background:#f0fdf4; border-radius:20px; border:3px solid #86efac;">
+        <div style="font-size:3.5rem;">🏆</div>
+        <h3 style="color:#166534; font-size:1.6rem;">${g.title} Selesai!</h3>
+        <p style="font-size:1.2rem; font-weight:800; margin:10px 0;">Skor Kamu: <span style="color:#2563eb; font-size:1.6rem;">${finalScore} / 100</span></p>
+        <p style="color:#475569; margin-bottom:18px;">Hebat! Skor permainanmu sudah tersimpan di Jejak Petualangan.</p>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <button class="btn-action btn-amber" onclick="startGame(${activeGame.id})">🔄 Main Lagi</button>
+          <button class="btn-action" onclick="playSfx('tap'); renderGameHub()">📋 Pilih Permainan Lain</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  const q = g.questions[activeGame.index];
+  activeGame.answered = false;
+  activeGame.matchSelectedLeft = null;
+  activeGame.matchedCount = 0;
+
+  let bodyHtml = "";
+  if (q.type === "match") {
+    const shuffledRight = [...q.pairs].map((p, idx) => ({ text: p.right, origIdx: idx })).sort(() => Math.random() - 0.5);
+    bodyHtml = `
+      <p style="font-size:0.92rem; color:#475569; margin-bottom:8px; font-weight:700;">Klik satu kartu di <strong>Kolom A</strong>, lalu klik pasangannya di <strong>Kolom B</strong>:</p>
+      <div class="match-board">
+        <div class="match-col-box">
+          <div class="match-col-header header-col-a">Kolom A</div>
+          <div class="match-col" id="match-left-col">
+            ${q.pairs.map((p, idx) => `<div class="match-item" data-idx="${idx}" onclick="selectMatchLeft(this, ${idx})">${p.left}</div>`).join("")}
+          </div>
+        </div>
+        <div class="match-col-box">
+          <div class="match-col-header header-col-b">Kolom B</div>
+          <div class="match-col" id="match-right-col">
+            ${shuffledRight.map(r => `<div class="match-item" data-orig="${r.origIdx}" onclick="selectMatchRight(this, ${r.origIdx})">${r.text}</div>`).join("")}
+          </div>
+        </div>
+      </div>
+    `;
+  } else {
+    bodyHtml = `
+      ${q.visual || ""}
+      <div style="margin-top:12px;">
+        ${q.options.map((opt, idx) => `
+          <button class="option-btn" onclick="answerGameMCQ(this, ${idx})">
+            <span style="background:#e2e8f0; padding:3px 10px; border-radius:8px;">${String.fromCharCode(65 + idx)}</span>
+            <span>${opt}</span>
+          </button>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  container.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+      <strong style="color:#1e3a8a;">${g.title}</strong>
+      <span class="badge-kurikulum">Soal ${activeGame.index + 1} dari ${g.questions.length} • Skor: ${activeGame.score}</span>
+    </div>
+    <p style="font-size:0.9rem; color:#475569; margin-bottom:10px;">📌 <strong>Petunjuk:</strong> ${g.guide}</p>
+
+    ${renderTPBanner(g.tp)}
+
+    <div class="materi-subcard" style="background:#fff;">
+      <h4 style="font-size:1.1rem; line-height:1.5; margin-bottom:10px;">${q.prompt}</h4>
+      ${bodyHtml}
+      <div id="game-feedback"></div>
+      <div id="game-next-wrap" style="margin-top:14px; display:none;">
+        <button class="btn-action" onclick="nextGameQuestion()">Lanjut ➡️</button>
+      </div>
+    </div>
+  `;
+}
+
+function answerGameMCQ(btn, chosenIdx) {
+  if (activeGame.answered) return;
+  activeGame.answered = true;
+  const g = GAMES_DATA[activeGame.id];
+  const q = g.questions[activeGame.index];
+  const allBtns = document.querySelectorAll("#game-container .option-btn");
+  allBtns.forEach((b, idx) => {
+    b.disabled = true;
+    if (idx === q.answer) b.classList.add("correct");
+  });
+
+  const fb = document.getElementById("game-feedback");
+  if (chosenIdx === q.answer) {
+    playSfx("correct");
+    activeGame.score += 20;
+    fb.innerHTML = `<div class="feedback-banner feedback-ok">Hebat, jawabanmu benar! (+20 Poin) 🌟<br><span style="font-weight:600;">${q.explain}</span></div>`;
+  } else {
+    playSfx("wrong");
+    btn.classList.add("wrong");
+    fb.innerHTML = `<div class="feedback-banner feedback-err">Coba lagi, ya! Jawaban yang tepat adalah <strong>${q.options[q.answer]}</strong>.<br><span style="font-weight:600;">Penjelasan: ${q.explain}</span></div>`;
+  }
+  document.getElementById("game-next-wrap").style.display = "block";
+}
+
+function selectMatchLeft(el, idx) {
+  if (el.classList.contains("matched") || activeGame.answered) return;
+  playSfx("tap");
+  document.querySelectorAll("#match-left-col .match-item").forEach(i => i.classList.remove("selected"));
+  el.classList.add("selected");
+  activeGame.matchSelectedLeft = idx;
+}
+
+function selectMatchRight(el, origIdx) {
+  if (el.classList.contains("matched") || activeGame.answered || activeGame.matchSelectedLeft === null) return;
+  const g = GAMES_DATA[activeGame.id];
+  const q = g.questions[activeGame.index];
+  const fb = document.getElementById("game-feedback");
+
+  if (activeGame.matchSelectedLeft === origIdx) {
+    const leftEl = document.querySelector(`#match-left-col .match-item[data-idx="${origIdx}"]`);
+    leftEl.classList.remove("selected");
+    leftEl.classList.add("matched");
+    el.classList.add("matched");
+    activeGame.matchSelectedLeft = null;
+    activeGame.matchedCount++;
+    fb.innerHTML = `<div class="feedback-banner feedback-ok">Hebat, pasangan ini benar! ✅</div>`;
+
+    if (activeGame.matchedCount === q.pairs.length) {
+      playSfx("correct");
+      activeGame.answered = true;
+      activeGame.score += 20;
+      fb.innerHTML = `<div class="feedback-banner feedback-ok">Hebat, jawabanmu benar semua! (+20 Poin) 🌟<br><span style="font-weight:600;">${q.explain}</span></div>`;
+      document.getElementById("game-next-wrap").style.display = "block";
+    } else {
+      playSfx("tap");
+    }
+  } else {
+    playSfx("wrong");
+    fb.innerHTML = `<div class="feedback-banner feedback-err">Coba lagi, ya! Pasangan di Kolom A dan Kolom B belum sesuai.</div>`;
+  }
+}
+
+function nextGameQuestion() {
+  playSfx("tap");
+  activeGame.index++;
+  renderGameQuestion();
+}
+
+/* =========================================================================
+   7. UJI KEHEBATAN – 20 SOAL EVALUASI AKHIR (5 PER TP)
+   ========================================================================= */
+const EVALUASI_QUESTIONS = [
+  { tp: 1, q: "1. Sinar lampu senter tampak membentuk garis lurus ke depan dan tidak berbelok mengelilingi meja. Sifat cahaya yang tampak adalah...", options: ["Cahaya merambat lurus", "Cahaya dapat dibiaskan", "Cahaya dapat diuraikan", "Cahaya tidak merambat"], answer: 0, explain: "Berkas cahaya yang lurus menunjukkan cahaya merambat lurus." },
+  { tp: 1, q: "2. Pensil yang dicelupkan ke gelas berisi air jernih tampak bengkok karena cahaya...", options: ["Dibiaskan saat melewati dua medium berbeda (udara dan air)", "Dipantulkan seluruhnya oleh air", "Diuraikan menjadi warna putih", "Dihentikan oleh air"], answer: 0, explain: "Pembiasan terjadi ketika cahaya melewati dua medium berbeda sehingga arah rambatnya berubah." },
+  { tp: 1, q: "3. Manakah pasangan benda yang dapat ditembus cahaya (benda bening)?", options: ["Kaca jendela dan air jernih", "Papan kayu dan dinding batu", "Karton tebal dan batu bata", "Lemari besi dan pintu kayu"], answer: 0, explain: "Kaca jendela dan air jernih termasuk benda bening yang meneruskan cahaya." },
+  { tp: 1, q: "4. Pelangi di langit terbentuk karena cahaya matahari...", options: ["Diuraikan menjadi berbagai warna", "Dipantulkan oleh awan gelap", "Merambat melingkar", "Diserap seluruhnya"], answer: 0, explain: "Cahaya putih terurai menjadi berbagai warna pelangi." },
+  { tp: 1, q: "5. Wajah kita dapat terlihat pada cermin karena cahaya...", options: ["Dapat dipantulkan", "Dibiaskan ke dalam kaca", "Diuraikan menjadi pelangi", "Diserap seluruhnya"], answer: 0, explain: "Cermin memantulkan cahaya sehingga bayangan dapat terlihat." },
+
+  { tp: 2, q: "6. Periskop pada kapal selam memanfaatkan sifat cahaya untuk...", options: ["Memantulkan cahaya dari atas ke mata pengamat", "Menguraikan cahaya menjadi pelangi", "Menghalangi cahaya masuk", "Menghasilkan bunyi keras"], answer: 0, explain: "Periskop memakai cermin untuk memantulkan cahaya ke mata pengamat." },
+  { tp: 2, q: "7. Kaca spion kendaraan memakai cermin cembung agar...", options: ["Jangkauan pandangan ke belakang lebih luas", "Bayangan menjadi sangat kecil dan hilang", "Cahaya terurai menjadi warna", "Bunyi terdengar lebih keras"], answer: 0, explain: "Cermin cembung membantu melihat area belakang yang lebih luas pada kendaraan." },
+  { tp: 2, q: "8. Lup (kaca pembesar) membantu melihat benda kecil menjadi tampak lebih besar dengan cara...", options: ["Membiaskan cahaya melalui lensa", "Memantulkan cahaya ke samping", "Menyerap seluruh cahaya", "Menghilangkan bayangan"], answer: 0, explain: "Lup membiaskan cahaya sehingga benda kecil tampak lebih besar." },
+  { tp: 2, q: "9. Lensa pada kacamata membantu penglihatan dengan cara...", options: ["Membiaskan cahaya agar bayangan jatuh tepat di mata", "Memantulkan cahaya menjauhi mata", "Menghalangi cahaya masuk", "Mengubah cahaya menjadi bunyi"], answer: 0, explain: "Lensa kacamata bekerja dengan membiaskan cahaya." },
+  { tp: 2, q: "10. Kaca bening pada jendela rumah dimanfaatkan agar...", options: ["Cahaya dapat menembus menerangi ruangan", "Bunyi menjadi bergema", "Cahaya berubah menjadi padat", "Udara di luar menghilang"], answer: 0, explain: "Benda bening memungkinkan cahaya menembus masuk ke ruangan." },
+
+  { tp: 3, q: "11. Bunyi selalu berasal dari benda yang...", options: ["Bergetar", "Diam tanpa gerak", "Berwarna gelap", "Berbentuk persegi"], answer: 0, explain: "Bunyi dihasilkan oleh benda yang bergetar." },
+  { tp: 3, q: "12. Di ruang hampa udara, bunyi tidak dapat terdengar karena...", options: ["Bunyi memerlukan medium untuk merambat", "Bunyi berubah menjadi cahaya", "Ruang hampa mempercepat bunyi", "Bunyi hanya merambat di kaca"], answer: 0, explain: "Bunyi membutuhkan medium dan tidak dapat merambat di ruang hampa." },
+  { tp: 3, q: "13. Urutan medium perambatan bunyi dari yang paling cepat ke paling lambat adalah...", options: ["Zat padat ➔ zat cair ➔ gas", "Gas ➔ zat cair ➔ zat padat", "Ruang hampa ➔ gas ➔ zat padat", "Zat cair ➔ ruang hampa ➔ zat padat"], answer: 0, explain: "Bunyi merambat paling cepat melalui zat padat, lalu zat cair, dan gas." },
+  { tp: 3, q: "14. Bunyi dapat dipantulkan oleh permukaan keras dan diserap oleh...", options: ["Benda lunak seperti busa dan karpet", "Kaca polos yang licin", "Dinding beton tebal", "Lantai keramik"], answer: 0, explain: "Benda lunak seperti busa dan karpet menyerap bunyi." },
+  { tp: 3, q: "15. Tinggi-rendah bunyi berkaitan dengan frekuensi, sedangkan kuat-lemah bunyi berkaitan dengan...", options: ["Amplitudo getaran", "Warna benda", "Bentuk cermin", "Panjang bayangan"], answer: 0, explain: "Amplitudo berkaitan dengan kuat-lemah bunyi, dan frekuensi berkaitan dengan tinggi-rendah bunyi." },
+
+  { tp: 4, q: "16. Pada permainan telepon benang, bunyi merambat melalui...", options: ["Benang yang tegang (zat padat)", "Ruang hampa udara", "Sinar matahari", "Cermin datar"], answer: 0, explain: "Telepon benang memanfaatkan perambatan bunyi melalui zat padat (benang tegang)." },
+  { tp: 4, q: "17. Kapal laut menggunakan sonar untuk mengetahui kedalaman laut dengan memanfaatkan...", options: ["Pantulan gelombang bunyi di air", "Pembiasan lensa lup", "Cahaya pelangi", "Cermin spion"], answer: 0, explain: "Sonar memanfaatkan pantulan gelombang bunyi untuk mengukur kedalaman laut." },
+  { tp: 4, q: "18. Alat USG di bidang kesehatan memanfaatkan...", options: ["Gelombang bunyi ultrasonik", "Cermin cembung kendaraan", "Prisma pengurai cahaya", "Lampu senter"], answer: 0, explain: "USG menggunakan gelombang bunyi ultrasonik." },
+  { tp: 4, q: "19. Dinding studio musik dilapisi bahan peredam agar pantulan bunyi berlebih dapat...", options: ["Dikurangi / diserap sehingga suara lebih jelas", "Diperbanyak hingga bergema", "Diubah menjadi cahaya", "Dihilangkan udaranya"], answer: 0, explain: "Bahan peredam menyerap bunyi agar suara tidak memantul berlebihan." },
+  { tp: 4, q: "20. Alat pendeteksi kedalaman atau objek di bawah air berbasis bunyi bekerja dengan...", options: ["Mengirim gelombang bunyi dan menangkap pantulannya", "Memantulkan sinar matahari di udara", "Membesarkan huruf kecil", "Menguraikan warna pelangi"], answer: 0, explain: "Prinsip sonar/gelombang bunyi di air adalah memancarkan dan menangkap pantulan bunyi." }
+];
+
+let evalSession = {
+  index: 0,
+  answers: new Array(20).fill(null),
+  checked: new Array(20).fill(false)
+};
+
+function renderEvaluasiStart() {
+  const container = document.getElementById("evaluasi-container");
+  if (appState.evalResult && !evalInProgress) {
+    renderEvalSummary(appState.evalResult);
+    return;
+  }
+
+  container.innerHTML = `
+    <div style="background:#eff6ff; border:2px solid #93c5fd; border-radius:20px; padding:22px; text-align:center;">
+      <div style="font-size:3rem;">📝</div>
+      <h3 style="color:#1e3a8a; font-size:1.45rem; margin:6px 0;">Siap Mengikuti Uji Kehebatan?</h3>
+      <p style="color:#475569; max-width:650px; margin:0 auto 14px;">
+        Evaluasi akhir berisi <strong>20 soal</strong> (5 soal untuk setiap TP). Jawaban benar bernilai <strong>5 poin</strong> (Skor maksimal 100). Nilai ketuntasan saat ini: <strong>${appState.kkm}</strong>.
+      </p>
+      <button class="btn-action btn-green" style="font-size:1.1rem; padding:14px 28px;" onclick="beginEvaluation()">
+        🚀 Mulai Kerjakan 20 Soal
+      </button>
+    </div>
+  `;
+}
+
+function beginEvaluation() {
+  playSfx("open");
+  evalInProgress = true;
+  evalSession = {
+    index: 0,
+    answers: new Array(20).fill(null),
+    checked: new Array(20).fill(false)
+  };
+  renderEvalQuestion();
+}
+
+function renderEvalQuestion() {
+  const idx = evalSession.index;
+  const item = EVALUASI_QUESTIONS[idx];
+  const isChecked = evalSession.checked[idx];
+  const chosen = evalSession.answers[idx];
+
+  const container = document.getElementById("evaluasi-container");
+  container.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+      <span class="badge-kurikulum">Soal ${idx + 1} dari 20</span>
+      <span style="font-size:0.88rem; font-weight:800; color:#475569;">Terjawab: ${evalSession.checked.filter(Boolean).length}/20</span>
+    </div>
+
+    ${renderTPBanner(item.tp)}
+
+    <div class="materi-subcard" style="background:#fff;">
+      <h4 style="font-size:1.08rem; line-height:1.55; margin-bottom:14px;">${item.q}</h4>
+      <div>
+        ${item.options.map((opt, oIdx) => {
+          let cls = "option-btn";
+          if (isChecked) {
+            if (oIdx === item.answer) cls += " correct";
+            else if (oIdx === chosen) cls += " wrong";
+          }
+          return `
+            <button class="${cls}" ${isChecked ? "disabled" : ""} onclick="selectEvalOption(${oIdx})">
+              <span style="background:#e2e8f0; padding:3px 10px; border-radius:8px;">${String.fromCharCode(65 + oIdx)}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join("")}
+      </div>
+
+      ${isChecked ? `
+        <div class="feedback-banner ${chosen === item.answer ? 'feedback-ok' : 'feedback-err'}">
+          ${chosen === item.answer
+            ? `Hebat, jawabanmu benar! (+5 Poin) 🌟<br><span style="font-weight:600;">${item.explain}</span>`
+            : `Coba lagi, ya! (0 Poin). Jawaban yang tepat adalah <strong>${item.options[item.answer]}</strong>.<br><span style="font-weight:600;">Penjelasan: ${item.explain}</span>`}
+        </div>
+      ` : ""}
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:16px;">
+        <button class="btn-action btn-outline" ${idx === 0 ? "disabled" : ""} onclick="moveEval(-1)">⬅️ Sebelumnya</button>
+        ${idx < 19
+          ? `<button class="btn-action" ${!isChecked ? "disabled" : ""} onclick="moveEval(1)">Berikutnya ➡️</button>`
+          : `<button class="btn-action btn-green" ${!isChecked ? "disabled" : ""} onclick="finishEvaluation()">🏁 Selesai &amp; Lihat Nilai</button>`
+        }
+      </div>
+    </div>
+  `;
+}
+
+function selectEvalOption(oIdx) {
+  const idx = evalSession.index;
+  if (evalSession.checked[idx]) return;
+  evalSession.answers[idx] = oIdx;
+  evalSession.checked[idx] = true;
+  if (oIdx === EVALUASI_QUESTIONS[idx].answer) {
+    playSfx("correct");
+  } else {
+    playSfx("wrong");
+  }
+  renderEvalQuestion();
+}
+
+function moveEval(delta) {
+  playSfx("tap");
+  evalSession.index += delta;
+  renderEvalQuestion();
+}
+
+function finishEvaluation() {
+  playSfx("complete");
+  evalInProgress = false;
+  let correctCount = 0;
+  let tpCorrect = [0, 0, 0, 0];
+
+  EVALUASI_QUESTIONS.forEach((item, idx) => {
+    if (evalSession.answers[idx] === item.answer) {
+      correctCount++;
+      tpCorrect[item.tp - 1]++;
+    }
+  });
+
+  const wrongCount = 20 - correctCount;
+  const totalScore = correctCount * 5;
+  const tpScores = tpCorrect.map(c => c * 20);
+
+  const result = {
+    totalScore,
+    correctCount,
+    wrongCount,
+    tpScores,
+    date: new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })
+  };
+
+  appState.evalResult = result;
+  saveState();
+  renderEvalSummary(result);
+}
+
+function getTPStatusInfo(score, kkm) {
+  if (score >= kkm) return { label: "Tuntas", cls: "status-tuntas" };
+  if (score >= 60) return { label: "Perlu latihan", cls: "status-latihan" };
+  return { label: "Belum tuntas", cls: "status-belum" };
+}
+
+function renderEvalSummary(res) {
+  const kkm = appState.kkm;
+  const passedAll = res.totalScore >= kkm;
+
+  let adviceList = [];
+  res.tpScores.forEach((sc, i) => {
+    const tpNum = i + 1;
+    if (sc < kkm) {
+      adviceList.push(`Pelajari kembali <strong>Misi ${tpNum}</strong> dan coba ulang <strong>Simulasi ${tpNum}</strong> untuk memperkuat <strong>TP ${tpNum}</strong>.`);
+    }
+  });
+  if (adviceList.length === 0) {
+    adviceList.push("Hebat! Semua TP sudah mencapai batas nilai ketuntasan.");
+  }
+
+  document.getElementById("evaluasi-container").innerHTML = `
+    <div style="background:${passedAll ? '#f0fdf4' : '#fffbeb'}; border:3px solid ${passedAll ? '#86efac' : '#fcd34d'}; border-radius:22px; padding:22px; margin-bottom:18px; text-align:center;">
+      <div style="font-size:3.2rem;">${passedAll ? '🎓' : '💪'}</div>
+      <h3 style="font-size:1.5rem; color:#1e3a8a;">Hasil Uji Kehebatan</h3>
+      <div style="font-size:2.4rem; font-weight:800; color:${passedAll ? '#16a34a' : '#d97706'}; margin:6px 0;">
+        Nilai Akhir: ${res.totalScore} / 100
+      </div>
+      <p style="font-weight:700; color:#334155;">
+        ✅ Benar: <strong>${res.correctCount}</strong> • ❌ Salah: <strong>${res.wrongCount}</strong> • 🎯 Nilai Ketuntasan: <strong>${kkm}</strong>
+      </p>
+      <div style="margin-top:8px;">
+        <span class="status-pill ${passedAll ? 'status-tuntas' : 'status-latihan'}">
+          Status: ${passedAll ? 'Tuntas' : 'Perlu latihan'}
+        </span>
+      </div>
+    </div>
+
+    <h4 style="margin-bottom:10px; color:#1e3a8a;">📊 Status Setiap TP</h4>
+    <div class="grid-2" style="margin-bottom:16px;">
+      ${res.tpScores.map((sc, i) => {
+        const tpNum = i + 1;
+        const st = getTPStatusInfo(sc, kkm);
+        return `
+          <div class="materi-subcard">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <strong>TP ${tpNum} (Nilai: ${sc}/100)</strong>
+              <span class="status-pill ${st.cls}">${st.label}</span>
+            </div>
+            <p style="font-size:0.86rem; color:#475569;">${TP_DATA[tpNum].text}</p>
+          </div>
+        `;
+      }).join("")}
+    </div>
+
+    <div class="fact-box">
+      <strong>💡 Saran Belajar:</strong>
+      <ul style="padding-left:20px; margin-top:6px; line-height:1.6;">
+        ${adviceList.map(a => `<li>${a}</li>`).join("")}
+      </ul>
+    </div>
+
+    <div style="text-align:center; margin-top:16px;">
+      <button class="btn-action btn-amber" onclick="beginEvaluation()">🔄 Kerjakan Ulang Evaluasi</button>
+    </div>
+  `;
+}
+
+/* =========================================================================
+   8. JEJAK PETUALANGAN & LENCANA PENJELAJAH
+   ========================================================================= */
+function calcOverallPercent() {
+  const mCount = appState.materiRead.filter(Boolean).length;
+  const sCount = appState.simDone.filter(Boolean).length;
+  const gCount = appState.gameScores.filter(s => s !== null).length;
+  const eCount = appState.evalResult ? 1 : 0;
+  return Math.round(((mCount + sCount + gCount + eCount) / 13) * 100);
+}
+
+function updateDashboardStats() {
+  const pct = calcOverallPercent();
+  const bar = document.getElementById("home-progress-bar");
+  const txt = document.getElementById("home-progress-text");
+  if (bar) bar.style.width = pct + "%";
+  if (txt) txt.textContent = pct + "% Selesai";
+
+  const mEl = document.getElementById("home-stat-materi");
+  const sEl = document.getElementById("home-stat-sim");
+  const gEl = document.getElementById("home-stat-game");
+  const eEl = document.getElementById("home-stat-eval");
+
+  if (mEl) mEl.textContent = `📖 Materi: ${appState.materiRead.filter(Boolean).length}/4`;
+  if (sEl) sEl.textContent = `🔬 Simulasi: ${appState.simDone.filter(Boolean).length}/4`;
+  if (gEl) gEl.textContent = `🎮 Permainan: ${appState.gameScores.filter(s => s !== null).length}/4`;
+  if (eEl) eEl.textContent = appState.evalResult ? `🏆 Evaluasi: Nilai ${appState.evalResult.totalScore}/100` : "🏆 Evaluasi: Belum dikerjakan";
+}
+
+function renderJejak() {
+  const pct = calcOverallPercent();
+  const kkm = appState.kkm;
+  const container = document.getElementById("jejak-container");
+
+  container.innerHTML = `
+    <div class="materi-subcard" style="background:#eff6ff; border-color:#93c5fd;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong>🌟 Persentase Perkembangan Belajar</strong>
+        <span style="font-size:1.3rem; font-weight:800; color:#1d4ed8;">${pct}%</span>
+      </div>
+      <div class="progress-bar-outer"><div class="progress-bar-inner" style="width:${pct}%"></div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="materi-subcard">
+        <h4>📖 Materi yang Sudah Dipelajari</h4>
+        <ul style="padding-left:20px; margin-top:8px; line-height:1.8;">
+          ${[1, 2, 3, 4].map(n => `<li>Misi ${n} (TP ${n}): <strong>${appState.materiRead[n - 1] ? '✅ Sudah dibaca' : '⏳ Belum dibaca'}</strong></li>`).join("")}
+        </ul>
+      </div>
+
+      <div class="materi-subcard">
+        <h4>🔬 Simulasi yang Sudah Dicoba</h4>
+        <ul style="padding-left:20px; margin-top:8px; line-height:1.8;">
+          ${[1, 2, 3, 4].map(n => `<li>Simulasi ${n} (TP ${n}): <strong>${appState.simDone[n - 1] ? '✅ Sudah dicoba' : '⏳ Belum dicoba'}</strong></li>`).join("")}
+        </ul>
+      </div>
+
+      <div class="materi-subcard">
+        <h4>🎮 Permainan &amp; Skor</h4>
+        <ul style="padding-left:20px; margin-top:8px; line-height:1.8;">
+          ${[1, 2, 3, 4].map(n => {
+            const sc = appState.gameScores[n - 1];
+            return `<li>Permainan ${n} (TP ${n}): <strong>${sc !== null ? '✅ Selesai (Skor: ' + sc + '/100)' : '⏳ Belum dimainkan'}</strong></li>`;
+          }).join("")}
+        </ul>
+      </div>
+
+      <div class="materi-subcard">
+        <h4>📝 Hasil Evaluasi Akhir</h4>
+        ${appState.evalResult
+          ? `<p style="margin-top:8px;">Nilai Akhir: <strong>${appState.evalResult.totalScore}/100</strong> (${appState.evalResult.correctCount} Benar, ${appState.evalResult.wrongCount} Salah)<br>Tanggal: ${appState.evalResult.date}</p>`
+          : `<p style="margin-top:8px; color:#64748b;">Belum mengerjakan Uji Kehebatan.</p>`
+        }
+      </div>
+    </div>
+
+    <h4 style="margin:16px 0 10px; color:#1e3a8a;">🎯 Status Pencapaian Setiap TP (KKM = ${kkm})</h4>
+    <div class="grid-2">
+      ${[1, 2, 3, 4].map(tpNum => {
+        if (!appState.evalResult) {
+          return `
+            <div class="materi-subcard">
+              <div style="display:flex; justify-content:space-between;">
+                <strong>TP ${tpNum}</strong>
+                <span class="status-pill status-belum">Belum tuntas</span>
+              </div>
+              <p style="font-size:0.85rem; color:#64748b; margin-top:6px;">Kerjakan Uji Kehebatan untuk melihat status ketuntasan TP ${tpNum}.</p>
+            </div>
+          `;
+        }
+        const sc = appState.evalResult.tpScores[tpNum - 1];
+        const st = getTPStatusInfo(sc, kkm);
+        return `
+          <div class="materi-subcard">
+            <div style="display:flex; justify-content:space-between;">
+              <strong>TP ${tpNum} (Nilai: ${sc}/100)</strong>
+              <span class="status-pill ${st.cls}">${st.label}</span>
+            </div>
+            <p style="font-size:0.85rem; color:#475569; margin-top:6px;">${TP_DATA[tpNum].text}</p>
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
+}
+
+function renderLencana() {
+  const kkm = appState.kkm;
+  const ev = appState.evalResult;
+
+  const badges = [
+    {
+      emoji: "🧭",
+      name: "Penjelajah Pemula",
+      desc: "Mempelajari minimal 1 misi materi dan mencoba minimal 1 simulasi.",
+      unlocked: appState.materiRead.some(Boolean) && appState.simDone.some(Boolean)
+    },
+    {
+      emoji: "☀️",
+      name: "Sahabat Cahaya",
+      desc: "Menyelesaikan Misi 1 & 2, Simulasi 1 & 2, Permainan 1 & 2, serta tuntas TP 1 & TP 2.",
+      unlocked: appState.materiRead[0] && appState.materiRead[1] &&
+                appState.simDone[0] && appState.simDone[1] &&
+                appState.gameScores[0] !== null && appState.gameScores[1] !== null &&
+                ev && ev.tpScores[0] >= kkm && ev.tpScores[1] >= kkm
+    },
+    {
+      emoji: "🎵",
+      name: "Detektif Bunyi",
+      desc: "Menyelesaikan Misi 3 & 4, Simulasi 3 & 4, Permainan 3 & 4, serta tuntas TP 3 & TP 4.",
+      unlocked: appState.materiRead[2] && appState.materiRead[3] &&
+                appState.simDone[2] && appState.simDone[3] &&
+                appState.gameScores[2] !== null && appState.gameScores[3] !== null &&
+                ev && ev.tpScores[2] >= kkm && ev.tpScores[3] >= kkm
+    },
+    {
+      emoji: "🎓",
+      name: "Ilmuwan Cilik",
+      desc: "Menuntaskan semua misi, simulasi, permainan, dan meraih nilai evaluasi ≥ KKM (" + kkm + ").",
+      unlocked: appState.materiRead.every(Boolean) &&
+                appState.simDone.every(Boolean) &&
+                appState.gameScores.every(s => s !== null) &&
+                ev && ev.totalScore >= kkm
+    }
+  ];
+
+  let newlyUnlocked = false;
+  badges.forEach(b => {
+    if (b.unlocked && !unlockedBadgeNames.has(b.name)) {
+      unlockedBadgeNames.add(b.name);
+      newlyUnlocked = true;
+    }
+  });
+  if (newlyUnlocked) {
+    playSfx("badge");
+  } else {
+    playSfx("open");
+  }
+
+  document.getElementById("lencana-container").innerHTML = badges.map(b => `
+    <div class="badge-card ${b.unlocked ? 'unlocked' : 'locked'}">
+      <span class="badge-emoji">${b.emoji}</span>
+      <h4 style="color:#1e293b; margin-bottom:6px;">${b.name}</h4>
+      <p style="font-size:0.86rem; color:#475569; margin-bottom:12px;">${b.desc}</p>
+      <span class="status-pill ${b.unlocked ? 'status-tuntas' : 'status-belum'}">
+        ${b.unlocked ? '🏅 TERBUKA' : '🔒 BELUM TERBUKA'}
+      </span>
+    </div>
+  `).join("");
+}
+
+function resetProgressConfirm() {
+  playSfx("tap");
+  if (confirm("Apakah kamu yakin ingin menghapus seluruh riwayat skor dan perkembangan belajar di perangkat ini?")) {
+    localStorage.removeItem(STORAGE_KEY);
+    unlockedBadgeNames.clear();
+    appState = {
+      kkm: 75,
+      materiRead: [false, false, false, false],
+      simDone: [false, false, false, false],
+      gameScores: [null, null, null, null],
+      evalResult: null,
+      audioEnabled: true,
+      bgmVolume: 0.35,
+      sfxVolume: 0.75
+    };
+    saveState();
+    syncAudioUI();
+    renderJejak();
+  }
+}
+
+loadState();
+updateDashboardStats();
+</script>
+</body>
+</html>
